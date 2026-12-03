@@ -1,0 +1,95 @@
+import SwiftUI
+import SwiftData
+import UniformTypeIdentifiers
+
+struct DataView: View {
+    @Environment(\.modelContext) private var ctx
+
+    @Query private var entries: [ServiceEntry]
+    @Query private var readings: [OdometerReading]
+    @Query private var fuel: [FuelEntry]
+    @Query private var snags: [Snag]
+    @Query private var wish: [WishItem]
+    @Query private var custom: [CustomPart]
+    @Query private var overland: [OverlandItem]
+    @Query private var partners: [Partner]
+
+    @State private var importing = false
+    @State private var exporting = false
+    @State private var exportFile: JSONFile?
+    @State private var message: String?
+
+    private var iCloudSignedIn: Bool { FileManager.default.ubiquityIdentityToken != nil }
+
+    var body: some View {
+        Form {
+            Section {
+                Label(iCloudSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud",
+                      systemImage: iCloudSignedIn ? "checkmark.icloud" : "xmark.icloud")
+                    .foregroundStyle(iCloudSignedIn ? Color.green : Color.orange)
+            } header: {
+                Text("Sync")
+            } footer: {
+                Text(iCloudSignedIn
+                     ? "Everything you add is saved on this device first and synced through your private iCloud when there's a connection. Use the same Apple ID on your Mac and iPhone."
+                     : "Data stays on this device. Sign in to iCloud in Settings to sync between your Mac and iPhone.")
+            }
+
+            Section {
+                LabeledContent("Work entries", value: "\(entries.count)")
+                LabeledContent("Odometer readings", value: "\(readings.count)")
+                LabeledContent("Fill-ups", value: "\(fuel.count)")
+                LabeledContent("Snags", value: "\(snags.count)")
+                LabeledContent("Wish list", value: "\(wish.count)")
+                LabeledContent("Own parts & gear", value: "\(custom.count)")
+                LabeledContent("Overland kit", value: "\(overland.count)")
+                LabeledContent("Garages & suppliers", value: "\(partners.count)")
+                LabeledContent("Garage invoices (built in)", value: "\(Reference.shared.history.count)")
+            } header: {
+                Text("On this device")
+            }
+
+            Section {
+                Button("Import a backup…", systemImage: "square.and.arrow.down") { importing = true }
+                Button("Export a backup…", systemImage: "square.and.arrow.up") {
+                    do {
+                        exportFile = JSONFile(data: try Backup.exportData(from: ctx))
+                        exporting = true
+                    } catch {
+                        message = "Export failed: \(error.localizedDescription)"
+                    }
+                }
+            } header: {
+                Text("Backup")
+            } footer: {
+                Text("To bring over your data from the LATOYA Garage web page: press Backup there, then import that file here. Do this on one device only; iCloud copies it to the others. Records that are already here are skipped.")
+            }
+        }
+        .formStyle(.grouped)
+        .navigationTitle("Data & sync")
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            switch result {
+            case .success(let url):
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                do {
+                    let data = try Data(contentsOf: url)
+                    message = try Backup.importData(data, into: ctx).summary
+                } catch {
+                    message = "Import failed: \(error.localizedDescription)"
+                }
+            case .failure(let error):
+                message = "Couldn't open the file: \(error.localizedDescription)"
+            }
+        }
+        .fileExporter(isPresented: $exporting, document: exportFile, contentType: .json,
+                      defaultFilename: "LATOYA backup \(Day.string(.now)).json") { result in
+            if case .failure(let error) = result { message = "Export failed: \(error.localizedDescription)" }
+        }
+        .alert("Backup", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("OK") { message = nil }
+        } message: {
+            Text(message ?? "")
+        }
+    }
+}
