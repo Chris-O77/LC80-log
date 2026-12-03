@@ -30,11 +30,13 @@ struct PhotoMap: View {
                         Color.clear
                             .contentShape(Rectangle())
                             .onTapGesture(coordinateSpace: .local) { loc in
-                                onPhoto?(loc.x / geo.size.width * 100, loc.y / geo.size.height * 100)
+                                let px = Double(loc.x / geo.size.width) * 100
+                                let py = Double(loc.y / geo.size.height) * 100
+                                onPhoto?(px, py)
                             }
                         ForEach(pins) { p in
                             PinDot(pin: p)
-                                .position(x: geo.size.width * p.x / 100, y: geo.size.height * p.y / 100)
+                                .position(x: geo.size.width * CGFloat(p.x / 100), y: geo.size.height * CGFloat(p.y / 100))
                                 .onTapGesture { onPin?(p.id) }
                         }
                     }
@@ -76,9 +78,9 @@ struct ZoneThumb: View {
             let z = Library.shared.zone(zone)
             let ph = Library.shared.photo(z.photo)
             let w = geo.size.width * zoom
-            let h = w * ph.h / ph.w
-            let ox = min(0, max(geo.size.width - w, geo.size.width / 2 - w * z.x / 100))
-            let oy = min(0, max(geo.size.height - h, geo.size.height / 2 - h * z.y / 100))
+            let h = w * CGFloat(ph.h / ph.w)
+            let ox = min(0, max(geo.size.width - w, geo.size.width / 2 - w * CGFloat(z.x / 100)))
+            let oy = min(0, max(geo.size.height - h, geo.size.height / 2 - h * CGFloat(z.y / 100)))
             Image(z.photo.capitalized)
                 .resizable()
                 .frame(width: w, height: h)

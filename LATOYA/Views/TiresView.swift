@@ -330,8 +330,8 @@ private struct TyreSide: View {
     var height: CGFloat = 150
 
     var body: some View {
-        let s = height * calc.geo.diameter / maxD
-        let rim = s * (calc.geo.rim * 25.4) / calc.geo.diameter
+        let s = height * CGFloat(calc.geo.diameter / maxD)
+        let rim = s * CGFloat(calc.geo.rim * 25.4 / calc.geo.diameter)
         ZStack {
             Circle().fill(Color(white: 0.18))
             Circle().stroke(color, lineWidth: 3)
