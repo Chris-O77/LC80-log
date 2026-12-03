@@ -118,7 +118,7 @@ private struct OverlandRow: View {
                 Text(item.name).strikethrough(item.packed, color: .secondary)
                 HStack(spacing: 6) {
                     if let g = Library.shared.group(item.group) {
-                        Button(g.label) { app.openGroup = g.code }.buttonStyle(.link)
+                        Button(g.label) { app.openGroup = g.code }.buttonStyle(.borderless)
                     }
                     if !item.partNumber.isEmpty { Text(item.partNumber).monospaced() }
                     if !item.note.isEmpty { Text(item.note) }
@@ -140,7 +140,7 @@ private struct OverlandRow: View {
                 }
                 Button("Remove", systemImage: "trash", role: .destructive) { ctx.delete(item) }
             } label: { Image(systemName: "ellipsis.circle") }
-            .menuStyle(.borderlessButton)
+            .menuStyle(.button).buttonStyle(.borderless)
             .fixedSize()
         }
         .padding(.vertical, 2)

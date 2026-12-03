@@ -157,7 +157,7 @@ private struct WishCard: View {
                     Text(item.name).font(.headline)
                     HStack(spacing: 6) {
                         if let g = Library.shared.group(item.group) {
-                            Button(g.label) { app.openGroup = g.code }.buttonStyle(.link)
+                            Button(g.label) { app.openGroup = g.code }.buttonStyle(.borderless)
                         } else if let c = custom {
                             Text("Custom · \(c.category)")
                         } else {
