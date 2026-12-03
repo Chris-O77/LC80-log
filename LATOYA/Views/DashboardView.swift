@@ -3,7 +3,7 @@ import SwiftData
 import Charts
 
 struct DashboardView: View {
-    @Binding var page: Page?
+    @Environment(AppState.self) private var app
 
     @Query private var entries: [ServiceEntry]
     @Query private var readings: [OdometerReading]
@@ -11,8 +11,6 @@ struct DashboardView: View {
     @Query private var overrides: [IntervalOverride]
     @Query private var snags: [Snag]
 
-    @State private var showOdometer = false
-    @State private var newSnag = false
 
     private var g: Garage {
         Garage(entries: entries, readings: readings, fuel: fuel, overrides: overrides, snags: snags)
@@ -37,7 +35,7 @@ struct DashboardView: View {
                             Text("About \(Int((mpd * 365).rounded()).formatted()) mi a year")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
-                        Button("Update reading") { showOdometer = true }
+                        Button("Update reading") { app.quick = .odometer }
                             .buttonStyle(.borderedProminent)
                     }
 
@@ -76,7 +74,7 @@ struct DashboardView: View {
                                 }
                             }
                         }
-                        Button("Open the planner") { page = .planner }.buttonStyle(.borderless)
+                        Button("Open the planner") { app.go(.planner) }.buttonStyle(.borderless)
                     }
 
                     Card(title: "Snags", systemImage: "exclamationmark.triangle") {
@@ -97,9 +95,9 @@ struct DashboardView: View {
                             }
                         }
                         HStack {
-                            Button("Report a snag") { newSnag = true }
+                            Button("Report a snag") { app.quick = .snag }
                             Spacer()
-                            Button("All snags") { page = .snags }
+                            Button("All snags") { app.go(.snags) }
                         }
                         .buttonStyle(.borderless)
                     }
@@ -147,8 +145,6 @@ struct DashboardView: View {
             .padding()
         }
         .navigationTitle("Dashboard")
-        .sheet(isPresented: $showOdometer) { OdometerSheet(current: odo.miles) }
-        .sheet(isPresented: $newSnag) { SnagForm(snag: nil) }
     }
 
     private func hero(odo: (miles: Int, date: Date?)) -> some View {
@@ -190,8 +186,11 @@ struct DashboardView: View {
 
 /// Enter a new odometer reading.
 struct OdometerSheet: View {
-    let current: Int
     @Environment(\.modelContext) private var ctx
+    @Query private var entries: [ServiceEntry]
+    @Query private var readings: [OdometerReading]
+    @Query private var fuel: [FuelEntry]
+    private var current: Int { Garage(entries: entries, readings: readings, fuel: fuel).odometer.miles }
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
     @State private var date = Date.now

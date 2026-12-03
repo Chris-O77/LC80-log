@@ -145,6 +145,8 @@ enum Backup {
             w.note = str(d["note"])
             w.searchTerms = strings(d["terms"]).joined(separator: "\n")
             w.customId = str(d["customId"])
+            let q = str(d["quality"])
+            w.quality = q.isEmpty ? "Any" : (q == "OEM only" ? "Original only" : q)
             w.added = Day.parse(str(d["added"])) ?? .now
             ctx.insert(w)
             r.add("wish-list items")
@@ -184,6 +186,7 @@ enum Backup {
             o.group = str(d["group"])
             o.note = str(d["note"])
             o.customId = str(d["customId"])
+            o.added = Day.parse(str(d["added"])) ?? .now
             ctx.insert(o)
             r.add("overland items")
         }
@@ -206,6 +209,7 @@ enum Backup {
             p.specialties = str(d["specialties"])
             p.notes = str(d["notes"])
             p.json = jsonString(d)
+            p.fillFromJSON()
             ctx.insert(p)
             r.add("partners")
         }
@@ -221,7 +225,20 @@ enum Backup {
                 let b = StoredBlob(); b.key = key; b.json = json; ctx.insert(b); r.add("other records")
             }
         }
-        for key in ["checks", "glove", "tires", "pins"] { blob(key, root[key]) }
+        for key in ["checks", "tires", "pins"] { blob(key, root[key]) }
+
+        // Glovebox notes
+        let haveGlove = existing(GloveNote.self) { $0.uid }
+        for d in list(root["glove"]) {
+            let id = str(d["id"])
+            if !id.isEmpty, haveGlove.contains(id) { r.skipped += 1; continue }
+            let g = GloveNote()
+            if !id.isEmpty { g.uid = id }
+            g.label = str(d["label"])
+            g.value = str(d["value"])
+            ctx.insert(g)
+            r.add("glovebox notes")
+        }
         // research arrives as a list of {id, options:[…]} or a map keyed by group
         if let rs = root["research"] as? [[String: Any]] {
             for d in rs { blob("research/" + str(d["id"]), d) }
@@ -248,6 +265,10 @@ enum Backup {
     /// the data through iCloud, or with the button on the Data & sync screen.
     @MainActor
     static func loadBundledDataIfNeeded(into ctx: ModelContext) {
+        // Partners imported before the address fields existed get them from their stored record.
+        for p in (try? ctx.fetch(FetchDescriptor<Partner>())) ?? [] where p.street.isEmpty && !p.json.isEmpty {
+            p.fillFromJSON()
+        }
         #if os(macOS)
         let flag = "bundledDataLoaded-2026-12"
         guard !UserDefaults.standard.bool(forKey: flag) else { return }
@@ -294,7 +315,7 @@ enum Backup {
         }
         root["wishlist"] = all(WishItem.self).map { w -> [String: Any] in
             ["id": w.uid, "name": w.name, "group": w.group, "pn": w.partNumber, "qty": w.qty, "prio": w.priority,
-             "status": w.status, "note": w.note, "customId": w.customId, "added": Day.string(w.added),
+             "status": w.status, "note": w.note, "customId": w.customId, "added": Day.string(w.added), "quality": w.quality,
              "terms": w.searchTerms.split(separator: "\n").map(String.init)]
         }
         root["custom"] = all(CustomPart.self).map { c -> [String: Any] in
@@ -310,9 +331,17 @@ enum Backup {
              "pn": o.partNumber, "group": o.group, "note": o.note, "customId": o.customId]
         }
         root["partners"] = all(Partner.self).map { p -> Any in
-            if let v = try? JSONSerialization.jsonObject(with: Data(p.json.utf8)) { return v }
-            return ["id": p.uid, "name": p.name] as [String: Any]
+            var d = ((try? JSONSerialization.jsonObject(with: Data(p.json.utf8))) as? [String: Any]) ?? [:]
+            let fields: [String: Any] = [
+                "id": p.uid, "name": p.name, "type": p.kind, "street": p.street, "postcode": p.postcode,
+                "city": p.city, "country": p.country, "phone": p.phone, "email": p.email, "website": p.website,
+                "contact": p.contact, "customerNo": p.customerNo, "rate": p.rate, "kvk": p.kvk, "hours": p.hours,
+                "specialties": p.specialties, "notes": p.notes, "match": p.matchList,
+            ]
+            d.merge(fields) { _, new in new }
+            return d
         }
+        root["glove"] = all(GloveNote.self).map { ["id": $0.uid, "label": $0.label, "value": $0.value] }
         var research: [Any] = []
         for b in all(StoredBlob.self) {
             guard let v = try? JSONSerialization.jsonObject(with: Data(b.json.utf8), options: .fragmentsAllowed) else { continue }
@@ -353,6 +382,7 @@ enum Backup {
 /// Wraps JSON data for SwiftUI's file exporter and importer.
 struct JSONFile: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
+    static var writableContentTypes: [UTType] { [.json, .commaSeparatedText] }
     var data: Data
     init(data: Data) { self.data = data }
     init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }

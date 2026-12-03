@@ -2,18 +2,43 @@
 
 A native maintenance log for LATOYA, a 1997 Toyota Land Cruiser HDJ80R VX (JD-118-V). One SwiftUI app runs on Mac, iPhone and iPad. Your data is stored on each device and synced through your private iCloud (SwiftData + CloudKit), so it works offline and catches up when there's a connection.
 
-## What's in round 1
+## Pages
 
-| Screen | What it does |
+The sidebar follows the web page's menu. On the Mac every page is also in the **Go** menu.
+
+| Group | Page | What it does |
+|---|---|---|
+| Garage | Dashboard | Photo header, odometer in miles and km, health score, items coming up, open snags, spending per year, build data |
+| | Service planner | 17 schedule items with last done, next due by mileage or date, a forecast and intervals you can change |
+| | Work done | Every job on photos of the truck (front, rear, engine bay) with numbered pins you can move, visits per year, Hemcar advice, links to the catalog groups |
+| | Snag list | Rattles, drips and warning lights with a place on the truck and an urgency |
+| | Checklists | Weekly walk-round, before a long trip, after off-road; ticks are saved and “Finish” records the date |
+| Running | Fuel log | Fill-ups with consumption between full tanks, in L/100 km and mpg, plus cost per km |
+| | Costs | Totals, per month and per mile, charts per year and per shop, sortable visit table, CSV export |
+| Parts | Parts catalog | 156 Toyota groups with their place on the truck, known part numbers, Partsouq by VIN, custom parts; add to the wish list or spares |
+| | Wish list | Status, quantity, quality and priority; researched offers with landed cost in NL, search terms and shop links; CSV export |
+| | Partners | Garages and suppliers with route links, call/email/copy, visits and spend from the invoices |
+| Trip & tech | Overland | Spare parts and gear with packed ticks, suggested spares, fluids to carry |
+| | Power | Standard, turbo and turbo + intercooler: torque and power curves, side-by-side table, range and diesel per trip, readiness checks |
+| | Tires | Compare up to three sizes to scale: speed vs rpm, pulling force, crawl speed, speedometer error, fitment; drivetrain you can edit |
+| | Specs & tools | 1HD-FT data, unit converter, fluids, part numbers on file, glovebox notes |
+| Discover | Land Cruiser facts | Fact of the day, ten generations, fact cards by category and a six-question quiz |
+| | Data & sync | iCloud status, record counts, import/export of the web page's backup file |
+
+Not in the app: reading an invoice with Claude and “Research now” on the wish list. Run those on the web page; a backup import brings the results over.
+
+### Mac shortcuts
+
+| Keys | Action |
 |---|---|
-| Dashboard | Photo header, odometer in miles and km, health score, items coming up, open snags, spending per year, build data |
-| Service planner | 17 schedule items with last done, next due by mileage or date, a forecast from your average daily mileage, and per-item intervals you can change |
-| Work log | The 8 garage invoices since 2024 (built in, read-only) plus your own entries. Tick which schedule items a job renews. |
-| Fuel log | Fill-ups with consumption between full tanks, in L/100 km and mpg, plus cost per km |
-| Snag list | Rattles, drips and warning lights, each with a place on the truck and an urgency. Swipe to mark fixed, or turn one into a work entry. |
-| Data & sync | iCloud status, record counts, and import/export of the web page's backup file |
+| ⌘K | Search everything (pages, work, catalog groups and part numbers, lists, partners, facts) |
+| ⌘N | Log work |
+| ⌥⌘F | Fuel fill-up |
+| ⌥⌘S | Report a snag |
+| ⌥⌘O | Update odometer |
+| ⌘1 … ⌘9 | Dashboard, Service planner, Work done, Snag list, Fuel log, Parts catalog, Wish list, Overland, Power |
 
-Round 2 will add the parts catalogue, wish list, overland kit, garages, checklists, specs and Land Cruiser facts. The importer already brings that data over, so nothing is lost in the meantime.
+The toolbar shows the odometer (click to update it), search and an **Add** menu for the same quick actions.
 
 ## iCloud sync
 
@@ -43,8 +68,10 @@ LATOYA/
     Reference.swift        Bundled read-only data: build data, garage invoices, schedule, parts catalogue
     Garage.swift           Due-date logic, health score, odometer, spending, fuel consumption
     Backup.swift           Import/export of the web page's backup JSON
+    Library.swift          content.json types, photo pins, power curves and tyre maths
   Views/                   One file per screen plus shared pieces (Common.swift)
-  Resources/reference.json Generated from the web page's data
+  Resources/reference.json Generated from the web page's data (schedule, invoices)
+  Resources/content.json   Catalog groups, photo pins, power, tires, facts, quiz, checklists, specs
   Resources/seed.json      LATOYA's own records, loaded on first launch
   Assets.xcassets          App icon, accent colour, photos of the truck
 ```

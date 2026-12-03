@@ -1,4 +1,9 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 // MARK: - Formatting
 
@@ -173,5 +178,56 @@ struct EmptyState: View {
     let message: String
     var body: some View {
         ContentUnavailableView(title, systemImage: systemImage, description: Text(message))
+    }
+}
+
+// MARK: - Toast and clipboard
+
+struct ToastModifier: ViewModifier {
+    @Binding var message: String?
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .bottom) {
+                if let m = message {
+                    Text(m)
+                        .font(.subheadline.weight(.medium))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 9)
+                        .background(.regularMaterial, in: Capsule())
+                        .shadow(radius: 4)
+                        .padding(.bottom, 24)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .task(id: m) {
+                            try? await Task.sleep(for: .seconds(2))
+                            message = nil
+                        }
+                }
+            }
+            .animation(.snappy, value: message)
+    }
+}
+
+extension View {
+    /// Shows a short confirmation at the bottom that disappears by itself.
+    func toast(_ message: Binding<String?>) -> some View { modifier(ToastModifier(message: message)) }
+}
+
+func copyToClipboard(_ s: String) {
+    #if os(macOS)
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(s, forType: .string)
+    #else
+    UIPasteboard.general.string = s
+    #endif
+}
+
+struct CopyButton: View {
+    let text: String
+    var body: some View {
+        Button { copyToClipboard(text) } label: { Label("Copy", systemImage: "doc.on.doc") }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+            .help("Copy \(text)")
     }
 }

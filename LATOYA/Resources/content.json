@@ -1,0 +1,2933 @@
+{
+ "partsouqVin": "https://partsouq.com/en/catalog/toyota/vehicle/EU/1997/LAND-CRUISER/HDJ80R-GNMEWW/category/1/vin/JT111TJ8207406387",
+ "sections": [
+  {
+   "id": "tool-engine-fuel",
+   "name": "Tool · Engine · Fuel"
+  },
+  {
+   "id": "powertrain-chassis",
+   "name": "Powertrain · Chassis"
+  },
+  {
+   "id": "body",
+   "name": "Body"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical"
+  }
+ ],
+ "groups": [
+  {
+   "code": "0901",
+   "name": "Standard tool",
+   "zone": "cabin",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/0901_standard-tool"
+  },
+  {
+   "code": "1101",
+   "name": "Partial engine assembly",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1101_partial-engine-assembly"
+  },
+  {
+   "code": "1102",
+   "name": "Short block assembly",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1102_short-block-assembly"
+  },
+  {
+   "code": "1103",
+   "name": "Engine overhaul gasket kit",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1103_engine-overhaul-gasket-kit"
+  },
+  {
+   "code": "1104",
+   "name": "Cylinder head",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1104_cylinder-head"
+  },
+  {
+   "code": "1105",
+   "name": "Cylinder block",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1105_cylinder-block"
+  },
+  {
+   "code": "1106",
+   "name": "Timing gear cover & rear end plate",
+   "zone": "engFront",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1106_timing-gear-cover-rear-end-plate"
+  },
+  {
+   "code": "1107",
+   "name": "Mounting",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1107_mounting"
+  },
+  {
+   "code": "1201",
+   "name": "Ventilation hose",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1201_ventilation-hose"
+  },
+  {
+   "code": "1301",
+   "name": "Crankshaft & piston",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1301_crankshaft-piston"
+  },
+  {
+   "code": "1302",
+   "name": "Camshaft & valve",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1302_camshaft-valve"
+  },
+  {
+   "code": "1501",
+   "name": "Engine oil pump",
+   "zone": "engFront",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1501_engine-oil-pump"
+  },
+  {
+   "code": "1502",
+   "name": "Oil filter",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1502_oil-filter"
+  },
+  {
+   "code": "1503",
+   "name": "Engine oil cooler",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1503_engine-oil-cooler"
+  },
+  {
+   "code": "1601",
+   "name": "Water pump",
+   "zone": "engFront",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1601_water-pump"
+  },
+  {
+   "code": "1603",
+   "name": "Radiator & water outlet",
+   "zone": "radiator",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1603_radiator-water-outlet"
+  },
+  {
+   "code": "1605",
+   "name": "V-belt",
+   "zone": "alt",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1605_v-belt"
+  },
+  {
+   "code": "1701",
+   "name": "Manifold",
+   "zone": "turbo",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1701_manifold"
+  },
+  {
+   "code": "1702",
+   "name": "Exhaust pipe",
+   "zone": "exhaust",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1702_exhaust-pipe"
+  },
+  {
+   "code": "1703",
+   "name": "Air cleaner",
+   "zone": "airbox",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1703_air-cleaner"
+  },
+  {
+   "code": "1708",
+   "name": "Vacuum piping",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1708_vacuum-piping"
+  },
+  {
+   "code": "1709",
+   "name": "Caution plate & name plate (engine)",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1709_caution-plate-name-plate-engine"
+  },
+  {
+   "code": "1903",
+   "name": "Alternator",
+   "zone": "alt",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1903_alternator"
+  },
+  {
+   "code": "1904",
+   "name": "Starter",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1904_starter"
+  },
+  {
+   "code": "1905",
+   "name": "Vacuum pump",
+   "zone": "alt",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/1905_vacuum-pump"
+  },
+  {
+   "code": "2201",
+   "name": "Injection nozzle",
+   "zone": "engTop",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/2201_injection-nozzle"
+  },
+  {
+   "code": "2202",
+   "name": "Injection pump assembly",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/2202_injection-pump-assembly"
+  },
+  {
+   "code": "2203",
+   "name": "Injection pump body",
+   "zone": "eng",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/2203_injection-pump-body"
+  },
+  {
+   "code": "2302",
+   "name": "Fuel filter",
+   "zone": "fuelfilter",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/2302_fuel-filter"
+  },
+  {
+   "code": "2501",
+   "name": "Exhaust gas recirculation system",
+   "zone": "egr",
+   "section": "tool-engine-fuel",
+   "sectionName": "Tool · Engine · Fuel",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/tool-engine-fuel/2501_exhaust-gas-recirculation-system"
+  },
+  {
+   "code": "3101",
+   "name": "Clutch & release fork",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3101_clutch-release-fork"
+  },
+  {
+   "code": "3102",
+   "name": "Clutch pedal & flexible hose",
+   "zone": "clutchmc",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3102_clutch-pedal-flexible-hose"
+  },
+  {
+   "code": "3103",
+   "name": "Clutch master cylinder",
+   "zone": "clutchmc",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3103_clutch-master-cylinder"
+  },
+  {
+   "code": "3105",
+   "name": "Clutch release cylinder",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3105_clutch-release-cylinder"
+  },
+  {
+   "code": "3301",
+   "name": "Transmission assy & gasket kit (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3301_transmission-assy-gasket-kit-mtm"
+  },
+  {
+   "code": "3302",
+   "name": "Clutch housing & transmission case (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3302_clutch-housing-transmission-case-mtm"
+  },
+  {
+   "code": "3304",
+   "name": "Speedometer driven gear (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3304_speedometer-driven-gear-mtm"
+  },
+  {
+   "code": "3305",
+   "name": "Transmission gear (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3305_transmission-gear-mtm"
+  },
+  {
+   "code": "3307",
+   "name": "Gear shift fork & lever shaft (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3307_gear-shift-fork-lever-shaft-mtm"
+  },
+  {
+   "code": "3308",
+   "name": "Oil pump, oil cooler & pipe (MTM)",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3308_oil-pump-oil-cooler-pipe-mtm"
+  },
+  {
+   "code": "3312",
+   "name": "Shift lever & retainer",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3312_shift-lever-retainer"
+  },
+  {
+   "code": "3602",
+   "name": "Power take-off case & gear",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3602_power-take-off-case-gear"
+  },
+  {
+   "code": "3603",
+   "name": "Drive shaft",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3603_drive-shaft"
+  },
+  {
+   "code": "3605",
+   "name": "Power take-off lever & link",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3605_power-take-off-lever-link"
+  },
+  {
+   "code": "3608",
+   "name": "Transfer assembly & gasket kit",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3608_transfer-assembly-gasket-kit"
+  },
+  {
+   "code": "3609",
+   "name": "Transfer case & extension housing",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3609_transfer-case-extension-housing"
+  },
+  {
+   "code": "3610",
+   "name": "Transfer gear",
+   "zone": "gearbox",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3610_transfer-gear"
+  },
+  {
+   "code": "3611",
+   "name": "Transfer lever & shift rod",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3611_transfer-lever-shift-rod"
+  },
+  {
+   "code": "3701",
+   "name": "Propeller shaft & universal joint",
+   "zone": "under",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3701_propeller-shaft-universal-joint"
+  },
+  {
+   "code": "3802",
+   "name": "Winch",
+   "zone": "frontEnd",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/3802_winch"
+  },
+  {
+   "code": "4101",
+   "name": "Rear axle housing & differential",
+   "zone": "rearAxle",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4101_rear-axle-housing-differential"
+  },
+  {
+   "code": "4102",
+   "name": "Rear axle shaft & hub",
+   "zone": "rearWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4102_rear-axle-shaft-hub"
+  },
+  {
+   "code": "4103",
+   "name": "Disc wheel & wheel cap",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4103_disc-wheel-wheel-cap"
+  },
+  {
+   "code": "4301",
+   "name": "Front axle housing & differential",
+   "zone": "frontAxle",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4301_front-axle-housing-differential"
+  },
+  {
+   "code": "4302",
+   "name": "Front drive shaft",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4302_front-drive-shaft"
+  },
+  {
+   "code": "4303",
+   "name": "Front axle hub",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4303_front-axle-hub"
+  },
+  {
+   "code": "4501",
+   "name": "Steering column & shaft",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4501_steering-column-shaft"
+  },
+  {
+   "code": "4502",
+   "name": "Vane pump & reservoir (power steering)",
+   "zone": "ps",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4502_vane-pump-reservoir-power-steering"
+  },
+  {
+   "code": "4503",
+   "name": "Power steering tube",
+   "zone": "ps",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4503_power-steering-tube"
+  },
+  {
+   "code": "4504",
+   "name": "Steering wheel",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4504_steering-wheel"
+  },
+  {
+   "code": "4505",
+   "name": "Front steering gear & link",
+   "zone": "steering",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4505_front-steering-gear-link"
+  },
+  {
+   "code": "4601",
+   "name": "Parking brake & cable",
+   "zone": "under",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4601_parking-brake-cable"
+  },
+  {
+   "code": "4701",
+   "name": "Brake pedal & bracket",
+   "zone": "cabin",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4701_brake-pedal-bracket"
+  },
+  {
+   "code": "4702",
+   "name": "Brake master cylinder",
+   "zone": "brakemc",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4702_brake-master-cylinder"
+  },
+  {
+   "code": "4703",
+   "name": "Brake booster & vacuum tube",
+   "zone": "brakemc",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4703_brake-booster-vacuum-tube"
+  },
+  {
+   "code": "4705",
+   "name": "Front disc brake caliper & dust cover",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4705_front-disc-brake-caliper-dust-cover"
+  },
+  {
+   "code": "4706",
+   "name": "Rear drum brake wheel cylinder & backing plate",
+   "zone": "rearWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4706_rear-drum-brake-wheel-cylinder-backing-plate"
+  },
+  {
+   "code": "4707",
+   "name": "Rear disc brake caliper & dust cover",
+   "zone": "rearWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4707_rear-disc-brake-caliper-dust-cover"
+  },
+  {
+   "code": "4708",
+   "name": "Brake tube & clamp",
+   "zone": "brakeline",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4708_brake-tube-clamp"
+  },
+  {
+   "code": "4802",
+   "name": "Front axle arm & steering knuckle",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4802_front-axle-arm-steering-knuckle"
+  },
+  {
+   "code": "4803",
+   "name": "Front spring & shock absorber",
+   "zone": "frontWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4803_front-spring-shock-absorber"
+  },
+  {
+   "code": "4804",
+   "name": "Rear spring & shock absorber",
+   "zone": "rearWheel",
+   "section": "powertrain-chassis",
+   "sectionName": "Powertrain · Chassis",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/powertrain-chassis/4804_rear-spring-shock-absorber"
+  },
+  {
+   "code": "5151",
+   "name": "Frame",
+   "zone": "under",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5151_frame"
+  },
+  {
+   "code": "5152",
+   "name": "Suspension crossmember & under cover",
+   "zone": "frontAxle",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5152_suspension-crossmember-under-cover"
+  },
+  {
+   "code": "5153",
+   "name": "Spare wheel carrier",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5153_spare-wheel-carrier"
+  },
+  {
+   "code": "5251",
+   "name": "Cab mounting & body mounting",
+   "zone": "under",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5251_cab-mounting-body-mounting"
+  },
+  {
+   "code": "5252",
+   "name": "Front bumper & bumper stay",
+   "zone": "frontEnd",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5252_front-bumper-bumper-stay"
+  },
+  {
+   "code": "5253",
+   "name": "Rear bumper & bumper stay",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5253_rear-bumper-bumper-stay"
+  },
+  {
+   "code": "5351",
+   "name": "Radiator grille",
+   "zone": "frontEnd",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5351_radiator-grille"
+  },
+  {
+   "code": "5353",
+   "name": "Hood & front fender",
+   "zone": "hood",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5353_hood-front-fender"
+  },
+  {
+   "code": "5354",
+   "name": "Hood lock & hinge",
+   "zone": "hood",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5354_hood-lock-hinge"
+  },
+  {
+   "code": "5355",
+   "name": "Front fender apron & dash panel",
+   "zone": "bayFire",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5355_front-fender-apron-dash-panel"
+  },
+  {
+   "code": "5551",
+   "name": "Instrument panel & glove compartment",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5551_instrument-panel-glove-compartment"
+  },
+  {
+   "code": "5553",
+   "name": "Cowl panel & windshield glass",
+   "zone": "windscreen",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5553_cowl-panel-windshield-glass"
+  },
+  {
+   "code": "5851",
+   "name": "Front floor panel & front floor member",
+   "zone": "under",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5851_front-floor-panel-front-floor-member"
+  },
+  {
+   "code": "5852",
+   "name": "Rear floor panel & rear floor member",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5852_rear-floor-panel-rear-floor-member"
+  },
+  {
+   "code": "5853",
+   "name": "Floor insulator",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5853_floor-insulator"
+  },
+  {
+   "code": "5854",
+   "name": "Floor mat & silencer pad",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5854_floor-mat-silencer-pad"
+  },
+  {
+   "code": "5855",
+   "name": "Console box & bracket",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/5855_console-box-bracket"
+  },
+  {
+   "code": "6151",
+   "name": "Side member",
+   "zone": "side",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6151_side-member"
+  },
+  {
+   "code": "6152",
+   "name": "Side window",
+   "zone": "rearSide",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6152_side-window"
+  },
+  {
+   "code": "6153",
+   "name": "Roof panel & back panel",
+   "zone": "roof",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6153_roof-panel-back-panel"
+  },
+  {
+   "code": "6155",
+   "name": "Rear ventilator & roof ventilator",
+   "zone": "roof",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6155_rear-ventilator-roof-ventilator"
+  },
+  {
+   "code": "6451",
+   "name": "Inside trim board",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6451_inside-trim-board"
+  },
+  {
+   "code": "6452",
+   "name": "Roof headlining & silencer pad",
+   "zone": "roof",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6452_roof-headlining-silencer-pad"
+  },
+  {
+   "code": "6454",
+   "name": "Package tray panel",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6454_package-tray-panel"
+  },
+  {
+   "code": "6751",
+   "name": "Front door panel & glass",
+   "zone": "frontDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6751_front-door-panel-glass"
+  },
+  {
+   "code": "6753",
+   "name": "Front door lock & handle",
+   "zone": "frontDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6753_front-door-lock-handle"
+  },
+  {
+   "code": "6754",
+   "name": "Front door window regulator & hinge",
+   "zone": "frontDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6754_front-door-window-regulator-hinge"
+  },
+  {
+   "code": "6755",
+   "name": "Rear door panel & glass",
+   "zone": "rearDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6755_rear-door-panel-glass"
+  },
+  {
+   "code": "6756",
+   "name": "Rear door lock & handle",
+   "zone": "rearDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6756_rear-door-lock-handle"
+  },
+  {
+   "code": "6757",
+   "name": "Rear door window regulator & hinge",
+   "zone": "rearDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6757_rear-door-window-regulator-hinge"
+  },
+  {
+   "code": "6761",
+   "name": "Back door panel & glass",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6761_back-door-panel-glass"
+  },
+  {
+   "code": "6762",
+   "name": "Back door lock & hinge",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6762_back-door-lock-hinge"
+  },
+  {
+   "code": "6765",
+   "name": "Lock cylinder set",
+   "zone": "frontDoor",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/6765_lock-cylinder-set"
+  },
+  {
+   "code": "7151",
+   "name": "Seat & seat track",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7151_seat-seat-track"
+  },
+  {
+   "code": "7152",
+   "name": "Seat belt",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7152_seat-belt"
+  },
+  {
+   "code": "7451",
+   "name": "Armrest & visor",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7451_armrest-visor"
+  },
+  {
+   "code": "7454",
+   "name": "Battery carrier",
+   "zone": "battery",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7454_battery-carrier"
+  },
+  {
+   "code": "7455",
+   "name": "Caution plate",
+   "zone": "hood",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7455_caution-plate"
+  },
+  {
+   "code": "7456",
+   "name": "Ash receptacle",
+   "zone": "cabin",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7456_ash-receptacle"
+  },
+  {
+   "code": "7551",
+   "name": "Emblem & name plate",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7551_emblem-name-plate"
+  },
+  {
+   "code": "7552",
+   "name": "Moulding",
+   "zone": "side",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7552_moulding"
+  },
+  {
+   "code": "7553",
+   "name": "Body stripe",
+   "zone": "side",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7553_body-stripe"
+  },
+  {
+   "code": "7554",
+   "name": "Tool box & license plate bracket",
+   "zone": "rearBody",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7554_tool-box-license-plate-bracket"
+  },
+  {
+   "code": "7751",
+   "name": "Fuel tank & tube",
+   "zone": "fueltank",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7751_fuel-tank-tube"
+  },
+  {
+   "code": "7851",
+   "name": "Accelerator link",
+   "zone": "engTop",
+   "section": "body",
+   "sectionName": "Body",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/body/7851_accelerator-link"
+  },
+  {
+   "code": "8101",
+   "name": "Headlamp",
+   "zone": "headlamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8101_headlamp"
+  },
+  {
+   "code": "8103",
+   "name": "Front turn signal lamp",
+   "zone": "headlamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8103_front-turn-signal-lamp"
+  },
+  {
+   "code": "8104",
+   "name": "Front clearance lamp",
+   "zone": "headlamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8104_front-clearance-lamp"
+  },
+  {
+   "code": "8106",
+   "name": "Side turn signal lamp & outer mirror lamp",
+   "zone": "mirror",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8106_side-turn-signal-lamp-outer-mirror-lamp"
+  },
+  {
+   "code": "8111",
+   "name": "Rear combination lamp",
+   "zone": "rearLamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8111_rear-combination-lamp"
+  },
+  {
+   "code": "8113",
+   "name": "Rear license plate lamp",
+   "zone": "rearBody",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8113_rear-license-plate-lamp"
+  },
+  {
+   "code": "8116",
+   "name": "Rear fog lamp",
+   "zone": "rearLamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8116_rear-fog-lamp"
+  },
+  {
+   "code": "8117",
+   "name": "Center stop lamp",
+   "zone": "rearBody",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8117_center-stop-lamp"
+  },
+  {
+   "code": "8121",
+   "name": "Interior lamp",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8121_interior-lamp"
+  },
+  {
+   "code": "8201",
+   "name": "Battery & battery cable",
+   "zone": "battery",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8201_battery-battery-cable"
+  },
+  {
+   "code": "8202",
+   "name": "Wiring & clamp",
+   "zone": "engTop",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8202_wiring-clamp"
+  },
+  {
+   "code": "8301",
+   "name": "Meter",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8301_meter"
+  },
+  {
+   "code": "8302",
+   "name": "Indicator",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8302_indicator"
+  },
+  {
+   "code": "8401",
+   "name": "Switch & relay & computer",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8401_switch-relay-computer"
+  },
+  {
+   "code": "8408",
+   "name": "Cruise control (auto drive)",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8408_cruise-control-auto-drive"
+  },
+  {
+   "code": "8410",
+   "name": "Overdrive & electronic controlled transmission",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8410_overdrive-electronic-controlled-transmission"
+  },
+  {
+   "code": "8414",
+   "name": "ABS & VSC",
+   "zone": "brakemc",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8414_abs-vsc"
+  },
+  {
+   "code": "8421",
+   "name": "Air bag",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8421_air-bag"
+  },
+  {
+   "code": "8424",
+   "name": "Anti-theft device",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8424_anti-theft-device"
+  },
+  {
+   "code": "8501",
+   "name": "Windshield wiper",
+   "zone": "wiper",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8501_windshield-wiper"
+  },
+  {
+   "code": "8502",
+   "name": "Rear wiper",
+   "zone": "rearBody",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8502_rear-wiper"
+  },
+  {
+   "code": "8503",
+   "name": "Windshield washer",
+   "zone": "wiper",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8503_windshield-washer"
+  },
+  {
+   "code": "8504",
+   "name": "Rear washer",
+   "zone": "rearBody",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8504_rear-washer"
+  },
+  {
+   "code": "8505",
+   "name": "Headlamp cleaner",
+   "zone": "headlamp",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8505_headlamp-cleaner"
+  },
+  {
+   "code": "8511",
+   "name": "Door motor & door solenoid",
+   "zone": "frontDoor",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8511_door-motor-door-solenoid"
+  },
+  {
+   "code": "8513",
+   "name": "Seat motor & seat heater",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8513_seat-motor-seat-heater"
+  },
+  {
+   "code": "8601",
+   "name": "Radio receiver & amplifier & condenser",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8601_radio-receiver-amplifier-condenser"
+  },
+  {
+   "code": "8602",
+   "name": "Speaker",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8602_speaker"
+  },
+  {
+   "code": "8604",
+   "name": "Antenna",
+   "zone": "mirror",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8604_antenna"
+  },
+  {
+   "code": "8611",
+   "name": "Horn",
+   "zone": "frontEnd",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8611_horn"
+  },
+  {
+   "code": "8701",
+   "name": "Mirror",
+   "zone": "mirror",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8701_mirror"
+  },
+  {
+   "code": "8711",
+   "name": "Heating & air conditioning - set",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8711_heating-air-conditioning-set"
+  },
+  {
+   "code": "8712",
+   "name": "Heater unit & blower",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8712_heater-unit-blower"
+  },
+  {
+   "code": "8714",
+   "name": "Cooler unit",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8714_cooler-unit"
+  },
+  {
+   "code": "8715",
+   "name": "Control & air duct",
+   "zone": "cabin",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8715_control-air-duct"
+  },
+  {
+   "code": "8716",
+   "name": "Water piping (heater)",
+   "zone": "bayFire",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8716_water-piping-heater"
+  },
+  {
+   "code": "8717",
+   "name": "Vacuum piping (heater)",
+   "zone": "bayFire",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8717_vacuum-piping-heater"
+  },
+  {
+   "code": "8718",
+   "name": "Cooler piping",
+   "zone": "radiator",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8718_cooler-piping"
+  },
+  {
+   "code": "8719",
+   "name": "A/C compressor",
+   "zone": "alt",
+   "section": "electrical",
+   "sectionName": "Electrical",
+   "url": "https://japan-parts.eu/toyota/eu/1997/land-cruiser-80/hdj80r-gnmeww/3_791540_017_/electrical/8719_a-c-compressor"
+  }
+ ],
+ "zones": {
+  "frontWheel": {
+   "photo": "front",
+   "x": 54,
+   "y": 78,
+   "name": "Front wheel / axle end"
+  },
+  "frontAxle": {
+   "photo": "front",
+   "x": 45,
+   "y": 79,
+   "name": "Front axle, under the bumper"
+  },
+  "steering": {
+   "photo": "front",
+   "x": 42,
+   "y": 77,
+   "name": "Steering linkage behind the bumper"
+  },
+  "frontEnd": {
+   "photo": "front",
+   "x": 40,
+   "y": 70,
+   "name": "Front bumper & grille"
+  },
+  "headlamp": {
+   "photo": "front",
+   "x": 46.6,
+   "y": 65,
+   "name": "Headlamp"
+  },
+  "hood": {
+   "photo": "front",
+   "x": 46,
+   "y": 56,
+   "name": "Bonnet"
+  },
+  "windscreen": {
+   "photo": "front",
+   "x": 52,
+   "y": 48,
+   "name": "Windscreen"
+  },
+  "wiper": {
+   "photo": "front",
+   "x": 56,
+   "y": 54,
+   "name": "Wipers / scuttle"
+  },
+  "mirror": {
+   "photo": "front",
+   "x": 62,
+   "y": 55,
+   "name": "Door mirror"
+  },
+  "frontDoor": {
+   "photo": "front",
+   "x": 66,
+   "y": 58,
+   "name": "Front door"
+  },
+  "rearDoor": {
+   "photo": "front",
+   "x": 71,
+   "y": 57,
+   "name": "Rear door"
+  },
+  "rearSide": {
+   "photo": "front",
+   "x": 75,
+   "y": 50,
+   "name": "Rear side window"
+  },
+  "roof": {
+   "photo": "front",
+   "x": 68,
+   "y": 43,
+   "name": "Roof"
+  },
+  "side": {
+   "photo": "front",
+   "x": 68,
+   "y": 72,
+   "name": "Side sill / running board"
+  },
+  "under": {
+   "photo": "front",
+   "x": 66,
+   "y": 77,
+   "name": "Under the body"
+  },
+  "gearbox": {
+   "photo": "front",
+   "x": 62,
+   "y": 75,
+   "name": "Gearbox & transfer, under the cabin"
+  },
+  "cabin": {
+   "photo": "front",
+   "x": 60,
+   "y": 50,
+   "name": "Inside the cabin"
+  },
+  "rearWheel": {
+   "photo": "rear",
+   "x": 46.6,
+   "y": 83,
+   "name": "Rear wheel / axle end"
+  },
+  "rearAxle": {
+   "photo": "rear",
+   "x": 60,
+   "y": 86,
+   "name": "Rear axle & differential"
+  },
+  "rearBody": {
+   "photo": "rear",
+   "x": 62,
+   "y": 62,
+   "name": "Rear body & back door"
+  },
+  "rearLamp": {
+   "photo": "rear",
+   "x": 52,
+   "y": 72,
+   "name": "Rear lamps"
+  },
+  "exhaust": {
+   "photo": "rear",
+   "x": 66,
+   "y": 84,
+   "name": "Exhaust, rear exit"
+  },
+  "fueltank": {
+   "photo": "rear",
+   "x": 55,
+   "y": 80,
+   "name": "Fuel tank, under the rear"
+  },
+  "eng": {
+   "photo": "bay",
+   "x": 50,
+   "y": 56,
+   "name": "Engine block"
+  },
+  "engTop": {
+   "photo": "bay",
+   "x": 50,
+   "y": 45,
+   "name": "Top of engine / cylinder head"
+  },
+  "engFront": {
+   "photo": "bay",
+   "x": 45,
+   "y": 74,
+   "name": "Front of engine (timing belt)"
+  },
+  "turbo": {
+   "photo": "bay",
+   "x": 36,
+   "y": 52,
+   "name": "Turbo / exhaust manifold (left side)"
+  },
+  "airbox": {
+   "photo": "bay",
+   "x": 17,
+   "y": 62,
+   "name": "Air filter box"
+  },
+  "alt": {
+   "photo": "bay",
+   "x": 31,
+   "y": 80,
+   "name": "Alternator / front accessories"
+  },
+  "fuelfilter": {
+   "photo": "bay",
+   "x": 76,
+   "y": 58,
+   "name": "Fuel filter & primer pump"
+  },
+  "ps": {
+   "photo": "bay",
+   "x": 68,
+   "y": 75,
+   "name": "Power-steering pump & reservoir"
+  },
+  "brakemc": {
+   "photo": "bay",
+   "x": 74,
+   "y": 47,
+   "name": "Brake master cylinder & booster"
+  },
+  "clutchmc": {
+   "photo": "bay",
+   "x": 82,
+   "y": 43,
+   "name": "Clutch master cylinder"
+  },
+  "battery": {
+   "photo": "bay",
+   "x": 8,
+   "y": 85,
+   "name": "Batteries"
+  },
+  "bayFire": {
+   "photo": "bay",
+   "x": 55,
+   "y": 31,
+   "name": "Firewall / scuttle"
+  },
+  "brakeline": {
+   "photo": "bay",
+   "x": 86,
+   "y": 70,
+   "name": "Brake lines below the battery tray"
+  },
+  "radiator": {
+   "photo": "bay",
+   "x": 30,
+   "y": 94,
+   "name": "Radiator"
+  },
+  "egr": {
+   "photo": "bay",
+   "x": 41,
+   "y": 43,
+   "name": "EGR valve"
+  }
+ },
+ "photos": {
+  "front": {
+   "name": "Front ¾ (Corsica)",
+   "w": 1600,
+   "h": 900
+  },
+  "rear": {
+   "name": "Rear ¾ (Corsica)",
+   "w": 1600,
+   "h": 900
+  },
+  "bay": {
+   "name": "Under the hood",
+   "w": 1600,
+   "h": 1067
+  }
+ },
+ "knownPN": {
+  "1106": [
+   {
+    "pn": "13568-19175",
+    "name": "Timing belt, 1HD-FT 24V (105 teeth)",
+    "src": "Rough Trax / RADD Cruisers"
+   },
+   {
+    "pn": "13540-17011",
+    "name": "Timing belt hydraulic tensioner",
+    "src": "Rough Trax kit 13568-YZZ16"
+   },
+   {
+    "pn": "13505-17020",
+    "name": "Timing belt idler pulley",
+    "src": "Rough Trax kit 13568-YZZ16"
+   }
+  ],
+  "1703": [
+   {
+    "pn": "17801-61030",
+    "name": "Air filter element",
+    "src": "Listed for HDJ80R per Roadrunner Offroad"
+   }
+  ],
+  "2302": [
+   {
+    "pn": "23303-64010",
+    "name": "Fuel filter element",
+    "src": "Fitment HDJ / 1HD-FT(E) per All Four 4x4"
+   }
+  ],
+  "4705": [
+   {
+    "pn": "04465-60xxx",
+    "name": "Front brake pad set (exact suffix by VIN)",
+    "src": "Blue Print ADT342117 lists HDJ80 1HD-FT fitment"
+   }
+  ]
+ },
+ "invoices": {
+  "24615": {
+   "shop": "4x4 Centrum Ermelo",
+   "date": "2024-12-03",
+   "miles": 212702,
+   "total": 11996.05,
+   "note": "39 hours labour"
+  },
+  "24638": {
+   "shop": "4x4 Centrum Ermelo",
+   "date": "2024-12-17",
+   "miles": 212908,
+   "total": 1869.35,
+   "note": "7 hours labour"
+  },
+  "25645": {
+   "shop": "4x4 Centrum Ermelo",
+   "date": "2025-12-17",
+   "miles": 221427,
+   "total": 7749.52,
+   "note": "21 hours labour, RAV4 loan car 12–16 Dec"
+  },
+  "26042": {
+   "shop": "4x4 Centrum Ermelo",
+   "date": "2026-01-21",
+   "miles": 223128,
+   "total": 1851.3,
+   "note": ""
+  },
+  "117540": {
+   "shop": "Hemcar Leiden",
+   "date": "2024-06-27",
+   "miles": 209395,
+   "total": 981.26,
+   "note": "Invoice lists 209.395 as km stand; the odometer reads miles."
+  },
+  "WP224-498866": {
+   "shop": "Winparts.nl (parts order)",
+   "date": "2024-07-02",
+   "miles": null,
+   "total": 152.06,
+   "note": ""
+  },
+  "IOSS-2380839-NL": {
+   "shop": "eBay (ships from Taiwan)",
+   "date": "2026-08-22",
+   "miles": null,
+   "total": 72.52,
+   "note": ""
+  },
+  "IOSS-2379728-NL": {
+   "shop": "eBay (ships from China)",
+   "date": "2026-08-21",
+   "miles": null,
+   "total": 72.72,
+   "note": ""
+  }
+ },
+ "jobs": [
+  {
+   "id": "apk",
+   "inv": "117540",
+   "title": "APK passed + two new batteries",
+   "items": [
+    "APK inspection incl. smoke (roet) test",
+    "2× Bosch S4 battery 0 092 S40 280",
+    "Front wheel bearings adjusted",
+    "Oil leak cleaned"
+   ],
+   "advice": [
+    "Replace power-steering pump → done 17 Dec 2024",
+    "Major service → done 3 Dec 2024",
+    "Treat brake lines → lines under the battery tray replaced 3 Dec 2024"
+   ],
+   "groups": [
+    "8201"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 8,
+     "y": 85
+    }
+   ]
+  },
+  {
+   "id": "wp",
+   "inv": "WP224-498866",
+   "title": "Bulbs, wipers and oil stock",
+   "items": [
+    "Philips WhiteVision Ultra H4 bulb",
+    "Bosch wiper blade set, front + rear",
+    "Castrol Magnatec 10W-40, 12 litres"
+   ],
+   "advice": [],
+   "groups": [
+    "8101",
+    "8501",
+    "8502"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 46.6,
+     "y": 65
+    },
+    {
+     "photo": "rear",
+     "x": 62,
+     "y": 58
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "inv": "24615",
+   "title": "Front axle rebuilt, both sides",
+   "items": [
+    "Front axle overhaul kit",
+    "Long and short front axle shafts",
+    "2× CV joints (birfields)",
+    "2× hub caps + gaskets",
+    "2× wheel bearing sets + lock sets",
+    "8× knuckle studs, 4× nuts, 4× cone bushings",
+    "Knuckle grease fill, front bump stop",
+    "Front diff oil 2.5 L"
+   ],
+   "advice": [],
+   "groups": [
+    "4301",
+    "4302",
+    "4303",
+    "4802"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 54,
+     "y": 78
+    },
+    {
+     "photo": "rear",
+     "x": 35.7,
+     "y": 74.5
+    }
+   ]
+  },
+  {
+   "id": "st",
+   "inv": "24615",
+   "title": "Steering linkage renewed",
+   "items": [
+    "Tie-rod ends left + right",
+    "2× drag-link ends",
+    "Steering damper",
+    "Wheel alignment"
+   ],
+   "advice": [],
+   "groups": [
+    "4505"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 41,
+     "y": 76
+    }
+   ]
+  },
+  {
+   "id": "fb",
+   "inv": "24615",
+   "title": "Front brakes",
+   "items": [
+    "Left-front caliper",
+    "2× front backing plates",
+    "2× caliper-side brake hoses, 2× axle-to-body hoses"
+   ],
+   "advice": [],
+   "groups": [
+    "4705",
+    "4708"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 57,
+     "y": 71
+    }
+   ]
+  },
+  {
+   "id": "ra",
+   "inv": "24615",
+   "title": "Rear axle refreshed",
+   "items": [
+    "2× rear wheel bearing sets",
+    "2× axle shaft seals",
+    "Rear axle breather",
+    "2× rear bump stops",
+    "Rear diff oil 3.5 L"
+   ],
+   "advice": [],
+   "groups": [
+    "4101",
+    "4102",
+    "4804"
+   ],
+   "pins": [
+    {
+     "photo": "rear",
+     "x": 60,
+     "y": 86
+    }
+   ]
+  },
+  {
+   "id": "rb",
+   "inv": "24615",
+   "title": "Rear brakes",
+   "items": [
+    "2× rear calipers",
+    "2× guide-pin sets",
+    "Rear brake pads"
+   ],
+   "advice": [],
+   "groups": [
+    "4707"
+   ],
+   "pins": [
+    {
+     "photo": "rear",
+     "x": 46.6,
+     "y": 83
+    }
+   ]
+  },
+  {
+   "id": "svc24",
+   "inv": "24615",
+   "title": "Engine service",
+   "items": [
+    "Oil filter + Castrol Edge 10W-60, 10 L",
+    "Air filter",
+    "Fuel filter",
+    "2× fuel system cleaner"
+   ],
+   "advice": [],
+   "groups": [
+    "1502",
+    "1703",
+    "2302"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 17,
+     "y": 62
+    },
+    {
+     "photo": "bay",
+     "x": 76,
+     "y": 58
+    }
+   ]
+  },
+  {
+   "id": "cr",
+   "inv": "24615",
+   "title": "Big-end bearings, all six",
+   "items": [
+    "6× connecting-rod bearing sets"
+   ],
+   "advice": [],
+   "groups": [
+    "1301"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 52,
+     "y": 60
+    }
+   ]
+  },
+  {
+   "id": "tb",
+   "inv": "24615",
+   "title": "Timing belt job",
+   "items": [
+    "Timing belt",
+    "Idler pulley with bolt and washer",
+    "Belt tensioner",
+    "Camshaft seal"
+   ],
+   "advice": [],
+   "groups": [
+    "1106",
+    "1302"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 45,
+     "y": 74
+    }
+   ]
+  },
+  {
+   "id": "cool",
+   "inv": "24615",
+   "title": "Cooling system",
+   "items": [
+    "Water pump",
+    "Radiator + radiator mounts",
+    "Upper radiator hose",
+    "Coolant 10 L",
+    "Liquid gasket / threadlocker"
+   ],
+   "advice": [],
+   "groups": [
+    "1601",
+    "1603"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 41,
+     "y": 84
+    },
+    {
+     "photo": "bay",
+     "x": 30,
+     "y": 94
+    }
+   ]
+  },
+  {
+   "id": "dl",
+   "inv": "24615",
+   "title": "Gearbox & transfer oil",
+   "items": [
+    "Gearbox and transfer oil 5.5 L",
+    "Copper washers"
+   ],
+   "advice": [],
+   "groups": [
+    "3301",
+    "3608"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 61,
+     "y": 74
+    }
+   ]
+  },
+  {
+   "id": "bl",
+   "inv": "24615",
+   "title": "Brake lines + fluid",
+   "items": [
+    "2× brake lines under the battery tray",
+    "Brembo brake fluid 4 L (flush)"
+   ],
+   "advice": [],
+   "groups": [
+    "4708"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 86,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "wip",
+   "inv": "24615",
+   "title": "Wiper mechanism",
+   "items": [
+    "Windscreen wiper linkage + nut"
+   ],
+   "advice": [],
+   "groups": [
+    "8501"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 56,
+     "y": 53
+    }
+   ]
+  },
+  {
+   "id": "misc",
+   "inv": "24615",
+   "title": "Small items",
+   "items": [
+    "2× battery terminal clamps",
+    "3× used wheel nuts",
+    "Black paint, 2 cans"
+   ],
+   "advice": [],
+   "groups": [
+    "8201",
+    "4103"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 92,
+     "y": 86
+    }
+   ]
+  },
+  {
+   "id": "ps",
+   "inv": "24638",
+   "title": "Power-steering pump",
+   "items": [
+    "Power-steering pump (vane pump)",
+    "2× O-rings",
+    "ATF 1 L"
+   ],
+   "advice": [],
+   "groups": [
+    "4502"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 68,
+     "y": 75
+    }
+   ]
+  },
+  {
+   "id": "turbo",
+   "inv": "25645",
+   "title": "Sport turbo + EGR blanked",
+   "items": [
+    "Sport turbo set",
+    "Turbo oil feed and return lines, oil hose",
+    "Manifold studs, lock nuts and gaskets",
+    "Turbo, coolant, oil-line and inlet gaskets",
+    "EGR blanking plate"
+   ],
+   "advice": [],
+   "groups": [
+    "1701",
+    "2501"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 36,
+     "y": 52
+    },
+    {
+     "photo": "bay",
+     "x": 41,
+     "y": 43
+    }
+   ]
+  },
+  {
+   "id": "clutch",
+   "inv": "25645",
+   "title": "Heavy-duty clutch",
+   "items": [
+    "HD clutch kit",
+    "Rear crankshaft seal",
+    "Gearbox mount"
+   ],
+   "advice": [],
+   "groups": [
+    "3101",
+    "1301",
+    "3302"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 65,
+     "y": 79
+    }
+   ]
+  },
+  {
+   "id": "clcyl",
+   "inv": "25645",
+   "title": "Clutch hydraulics",
+   "items": [
+    "Clutch master cylinder",
+    "Clutch slave cylinder",
+    "Brembo brake fluid 1 L"
+   ],
+   "advice": [],
+   "groups": [
+    "3103",
+    "3105"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 82,
+     "y": 43
+    }
+   ]
+  },
+  {
+   "id": "alt",
+   "inv": "25645",
+   "title": "Alternator + V-belts",
+   "items": [
+    "Alternator (Optifit)",
+    "2× V-belts"
+   ],
+   "advice": [],
+   "groups": [
+    "1903",
+    "1605"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 31,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "svc25",
+   "inv": "25645",
+   "title": "Engine service",
+   "items": [
+    "Engine oil 9.5 L + filter + sump washer",
+    "Diesel filter",
+    "2× diesel cleaner",
+    "Gearbox + transfer oil 4.5 L",
+    "Coolant 1 L"
+   ],
+   "advice": [],
+   "groups": [
+    "1502",
+    "2302",
+    "3301"
+   ],
+   "pins": [
+    {
+     "photo": "bay",
+     "x": 54,
+     "y": 66
+    }
+   ]
+  },
+  {
+   "id": "exh",
+   "inv": "26042",
+   "title": "Stainless exhaust",
+   "items": [
+    "Complete stainless-steel exhaust system, fitted"
+   ],
+   "advice": [],
+   "groups": [
+    "1702"
+   ],
+   "pins": [
+    {
+     "photo": "rear",
+     "x": 66,
+     "y": 84
+    }
+   ]
+  },
+  {
+   "id": "visor",
+   "inv": "IOSS-2380839-NL",
+   "title": "Window deflectors (bought)",
+   "items": [
+    "Wind deflector / window visor set for J80 1990–97",
+    "Fitting date not on invoice"
+   ],
+   "advice": [],
+   "groups": [
+    "6751"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 64,
+     "y": 47
+    },
+    {
+     "photo": "rear",
+     "x": 45,
+     "y": 52
+    }
+   ]
+  },
+  {
+   "id": "wmotor",
+   "inv": "IOSS-2379728-NL",
+   "title": "Front-left window motor (bought)",
+   "items": [
+    "Front-left window regulator motor, LC80",
+    "Fitting date not on invoice"
+   ],
+   "advice": [],
+   "groups": [
+    "6754",
+    "8511"
+   ],
+   "pins": [
+    {
+     "photo": "front",
+     "x": 64,
+     "y": 60
+    }
+   ]
+  }
+ ],
+ "power": [
+  {
+   "key": "std",
+   "name": "Standard (factory)",
+   "short": "Standard",
+   "pk": [
+    170,
+    170
+   ],
+   "pkRpm": "3,600 rpm",
+   "nm": [
+    380,
+    380
+   ],
+   "nmRpm": "2,200 rpm",
+   "kmhTop": "≈ 165",
+   "l100n": 11.8,
+   "l100h": 14.3,
+   "torque": [
+    [
+     1000,
+     240
+    ],
+    [
+     1400,
+     305
+    ],
+    [
+     1800,
+     355
+    ],
+    [
+     2200,
+     380
+    ],
+    [
+     2600,
+     374
+    ],
+    [
+     3000,
+     360
+    ],
+    [
+     3400,
+     342
+    ],
+    [
+     3600,
+     332
+    ],
+    [
+     3800,
+     312
+    ],
+    [
+     4000,
+     285
+    ]
+   ]
+  },
+  {
+   "key": "tb",
+   "name": "Upgrade turbo only",
+   "short": "Upgrade turbo",
+   "pk": [
+    200,
+    230
+   ],
+   "pkRpm": "≈ 3,400 rpm",
+   "nm": [
+    450,
+    520
+   ],
+   "nmRpm": "≈ 1,900–2,100 rpm",
+   "kmhTop": "175–180",
+   "l100n": 11.8,
+   "l100h": 15.4,
+   "torque": [
+    [
+     1000,
+     270
+    ],
+    [
+     1400,
+     390
+    ],
+    [
+     1700,
+     455
+    ],
+    [
+     2000,
+     485
+    ],
+    [
+     2400,
+     481
+    ],
+    [
+     2800,
+     468
+    ],
+    [
+     3200,
+     453
+    ],
+    [
+     3400,
+     444
+    ],
+    [
+     3600,
+     420
+    ],
+    [
+     3800,
+     388
+    ],
+    [
+     4000,
+     350
+    ]
+   ]
+  },
+  {
+   "key": "ic",
+   "name": "Upgrade turbo + intercooler",
+   "short": "Turbo + intercooler",
+   "pk": [
+    230,
+    260
+   ],
+   "pkRpm": "≈ 3,400 rpm",
+   "nm": [
+    550,
+    620
+   ],
+   "nmRpm": "≈ 1,700–1,900 rpm",
+   "kmhTop": "175–180",
+   "l100n": 11.1,
+   "l100h": 14.3,
+   "torque": [
+    [
+     1000,
+     290
+    ],
+    [
+     1400,
+     460
+    ],
+    [
+     1800,
+     585
+    ],
+    [
+     2200,
+     578
+    ],
+    [
+     2600,
+     556
+    ],
+    [
+     3000,
+     532
+    ],
+    [
+     3400,
+     506
+    ],
+    [
+     3600,
+     476
+    ],
+    [
+     3800,
+     438
+    ],
+    [
+     4000,
+     392
+    ]
+   ]
+  }
+ ],
+ "tyrePresets": [
+  {
+   "size": "275/70R16",
+   "note": "Factory size HDJ80 VX"
+  },
+  {
+   "size": "265/75R16",
+   "note": "Slightly taller, narrower"
+  },
+  {
+   "size": "285/75R16",
+   "note": "Popular 33-inch"
+  },
+  {
+   "size": "255/85R16",
+   "note": "Tall and narrow, overland favourite"
+  },
+  {
+   "size": "305/70R16",
+   "note": "Wide 33-inch"
+  },
+  {
+   "size": "315/75R16",
+   "note": "35-inch"
+  },
+  {
+   "size": "265/70R17",
+   "note": "17-inch rims needed"
+  }
+ ],
+ "series": [
+  {
+   "year": "1951",
+   "name": "Toyota BJ",
+   "text": "A military-style prototype with a 3.4-litre six. The start of everything.",
+   "mine": false
+  },
+  {
+   "year": "1955",
+   "name": "20 Series",
+   "text": "Softer springs and a more civilian body. The first Land Cruisers exported in numbers.",
+   "mine": false
+  },
+  {
+   "year": "1960",
+   "name": "40 Series",
+   "text": "The icon. Built until 1984, and in Brazil as the Bandeirante until 2001.",
+   "mine": false
+  },
+  {
+   "year": "1967",
+   "name": "55 Series",
+   "text": "The first station wagon, nicknamed the Iron Pig.",
+   "mine": false
+  },
+  {
+   "year": "1980",
+   "name": "60 Series",
+   "text": "The wagon grows comfortable: air conditioning, carpets and, later, a turbo diesel.",
+   "mine": false
+  },
+  {
+   "year": "1984",
+   "name": "70 Series",
+   "text": "The workhorse. Still in production four decades later.",
+   "mine": false
+  },
+  {
+   "year": "1990",
+   "name": "80 Series",
+   "text": "Coil springs, full-time four-wheel drive and optional triple diff locks. LATOYA's family.",
+   "mine": true
+  },
+  {
+   "year": "1998",
+   "name": "100 Series",
+   "text": "Independent front suspension on most versions and the first V8.",
+   "mine": false
+  },
+  {
+   "year": "2007",
+   "name": "200 Series",
+   "text": "Bigger, heavier and full of electronics such as Crawl Control.",
+   "mine": false
+  },
+  {
+   "year": "2021",
+   "name": "300 Series",
+   "text": "A new platform and twin-turbo V6 engines replace the V8.",
+   "mine": false
+  }
+ ],
+ "factCats": [
+  {
+   "key": "all",
+   "label": "All"
+  },
+  {
+   "key": "history",
+   "label": "History"
+  },
+  {
+   "key": "80",
+   "label": "80 Series"
+  },
+  {
+   "key": "engine",
+   "label": "1HD-FT"
+  },
+  {
+   "key": "culture",
+   "label": "Records & culture"
+  },
+  {
+   "key": "yours",
+   "label": "Your truck"
+  }
+ ],
+ "facts": [
+  {
+   "cat": "history",
+   "title": "It started as the Toyota “Jeep”",
+   "body": "The 1951 prototype was called the Toyota Jeep BJ. Willys owned the Jeep trademark, so in June 1954 technical director Hanji Umehara renamed it Land Cruiser. He wanted a name with as much dignity as its British rival, the Land Rover."
+  },
+  {
+   "cat": "history",
+   "title": "It climbed Mount Fuji before it had a name",
+   "body": "In July 1951 test driver Ichiro Taira drove the BJ prototype up to the sixth station of Mount Fuji, higher than any vehicle had been. The police ordered it as a patrol car soon after."
+  },
+  {
+   "cat": "history",
+   "title": "Toyota's longest-running nameplate",
+   "body": "No Toyota model name has been in continuous use for longer. Total Land Cruiser sales passed 10 million in 2019."
+  },
+  {
+   "cat": "history",
+   "title": "The 40 Series lived for 41 years",
+   "body": "Japan built the 40 Series from 1960 to 1984. Toyota do Brasil kept making it as the Bandeirante until 2001."
+  },
+  {
+   "cat": "history",
+   "title": "The 70 Series never left",
+   "body": "Introduced in 1984 as the working Land Cruiser, the 70 Series is still built today. Toyota even put it back on sale in Japan."
+  },
+  {
+   "cat": "history",
+   "title": "Australia made its reputation",
+   "body": "In the late 1950s contractor Leslie Thiess imported Land Cruisers for the Snowy Mountains hydro-electric scheme. They survived where others broke, and Australia became the Land Cruiser's most loyal market."
+  },
+  {
+   "cat": "80",
+   "title": "The first big Land Cruiser on coil springs",
+   "body": "The 80 Series replaced the 60's leaf springs with coils on both solid axles. It kept the axle articulation and gained a ride that suits long motorway days."
+  },
+  {
+   "cat": "80",
+   "title": "Full-time four-wheel drive became the norm",
+   "body": "Most 80s drive all four wheels all the time through a lockable centre differential. From 1993 Toyota also offered factory locking differentials front and rear: three lockers in total."
+  },
+  {
+   "cat": "80",
+   "title": "The last of the solid-axle flagships",
+   "body": "Its successor, the 100 Series, moved to independent front suspension. Only the 105 variant, sold in a few markets, carried the 80's front axle on."
+  },
+  {
+   "cat": "80",
+   "title": "One wheelbase for more than thirty years",
+   "body": "The 80 Series introduced a 2,850 mm wheelbase. The 100, 200 and 300 Series all kept exactly that number."
+  },
+  {
+   "cat": "80",
+   "title": "It outlived its own production run",
+   "body": "Japanese production ended in late 1997, months after LATOYA was built. Assembly in Venezuela continued for another decade."
+  },
+  {
+   "cat": "80",
+   "title": "There was a Lexus version",
+   "body": "The 1996 and 1997 Lexus LX 450 was an 80 Series with leather, wood and softer suspension, sold with the petrol six only."
+  },
+  {
+   "cat": "engine",
+   "title": "Four valves per cylinder, one camshaft",
+   "body": "The 1HD-FT arrived in 1995 as a 24-valve development of the 1HD-T. A single overhead camshaft, driven by a belt, opens all 24 valves."
+  },
+  {
+   "cat": "engine",
+   "title": "4,164 cc from six cylinders in a row",
+   "body": "Bore 94 mm, stroke 100 mm, direct injection and one turbocharger. Toyota quoted 125 kW (170 pk) at 3,600 rpm and 380 Nm at 2,500 rpm."
+  },
+  {
+   "cat": "engine",
+   "title": "No computer between your foot and the pump",
+   "body": "The 1HD-FT uses a mechanical injection pump. Fuelling is set with screws and springs, which is why owners can still tune it on a dyno with an EGT gauge, and why it runs on fuel that would upset a modern diesel."
+  },
+  {
+   "cat": "engine",
+   "title": "Its successor went electronic",
+   "body": "The 100 Series received the 1HD-FTE: the same block with an electronically controlled pump and an intercooler, good for 150 kW and 430 Nm."
+  },
+  {
+   "cat": "engine",
+   "title": "The belt is the one thing you can't skip",
+   "body": "Toyota's replacement interval for the 1HD timing belt is 100,000 km. Your service planner uses 60,000 miles, which is the same distance."
+  },
+  {
+   "cat": "culture",
+   "title": "A production-class win at the Dakar",
+   "body": "In the 1996 Dakar Rally, 80 Series Land Cruisers finished first and second in the unmodified production class."
+  },
+  {
+   "cat": "culture",
+   "title": "The outback proverb",
+   "body": "Australians say: if you want to go into the bush, take a Land Rover; if you want to come back, take a Land Cruiser."
+  },
+  {
+   "cat": "culture",
+   "title": "The V8 bowed out in 2021",
+   "body": "The 300 Series dropped eight cylinders for twin-turbo V6 engines, petrol and diesel, on a platform about 200 kg lighter."
+  },
+  {
+   "cat": "yours",
+   "title": "Read the model code: HDJ80R-GNMEWW",
+   "body": "HD is the engine family (1HD), J means Land Cruiser, 80 is the series and R is right-hand drive. In the suffix, M marks the five-speed manual and the final W the European market."
+  },
+  {
+   "cat": "yours",
+   "title": "The Amazon badge tells where it started",
+   "body": "The back door carries an Amazon badge next to VX, a name Toyota used in the United Kingdom. Together with right-hand drive and an odometer in miles, it points to a British first life before the Dutch plate."
+  },
+  {
+   "cat": "yours",
+   "title": "The oval badge dates the grille",
+   "body": "Early 80s spell TOYOTA across the grille. From the 1995 facelift the oval emblem took over, the one on LATOYA's nose and back door."
+  },
+  {
+   "cat": "yours",
+   "title": "Built in the last year",
+   "body": "Frame HDJ80-7406387 left the line in February 1997, in the final year of Japanese 80 Series production. The rear badge says 24 VALVE: the late engine, in the late body."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Who gave the Land Cruiser its name in 1954?",
+   "answers": [
+    "Kiichiro Toyoda",
+    "Hanji Umehara",
+    "Ichiro Taira"
+   ],
+   "correct": 1,
+   "why": "Technical director Hanji Umehara chose it after Willys claimed the Jeep name."
+  },
+  {
+   "q": "How far up Mount Fuji did the 1951 prototype drive?",
+   "answers": [
+    "To the sixth station",
+    "To the summit",
+    "To the second station"
+   ],
+   "correct": 0,
+   "why": "Test driver Ichiro Taira reached the sixth station."
+  },
+  {
+   "q": "What did the 80 Series introduce on both axles?",
+   "answers": [
+    "Leaf springs",
+    "Air suspension",
+    "Coil springs"
+   ],
+   "correct": 2,
+   "why": "Coils replaced the 60 Series' leaf springs."
+  },
+  {
+   "q": "How many valves does LATOYA's 1HD-FT have?",
+   "answers": [
+    "12",
+    "24",
+    "32"
+   ],
+   "correct": 1,
+   "why": "Four per cylinder, six cylinders, one camshaft."
+  },
+  {
+   "q": "Which wheelbase have the 80, 100, 200 and 300 Series shared?",
+   "answers": [
+    "2,730 mm",
+    "2,850 mm",
+    "2,980 mm"
+   ],
+   "correct": 1,
+   "why": "2,850 mm since 1990."
+  },
+  {
+   "q": "Where was the 40 Series built until 2001?",
+   "answers": [
+    "Brazil",
+    "South Africa",
+    "Australia"
+   ],
+   "correct": 0,
+   "why": "As the Toyota Bandeirante."
+  }
+ ],
+ "checks": [
+  {
+   "key": "weekly",
+   "name": "Weekly walk-round",
+   "why": "Five minutes with the bonnet up. Catches most problems while they're still cheap.",
+   "items": [
+    "Engine oil level on the dipstick",
+    "Coolant level in the expansion tank",
+    "Drain water from the fuel filter (sedimenter)",
+    "Tyre pressures, spare included",
+    "Look under the truck for fresh drips",
+    "Headlamps, indicators and brake lights",
+    "Washer fluid topped up"
+   ]
+  },
+  {
+   "key": "trip",
+   "name": "Before a long trip",
+   "why": "The day before you leave, with time left to fix what you find.",
+   "items": [
+    "Service planner shows nothing due before you're back",
+    "Brake and clutch fluid at the MAX mark",
+    "Power-steering fluid level",
+    "V-belts: tension, cracks, glazing",
+    "Both batteries: terminals clean and tight",
+    "Wheel nuts checked with a torque wrench",
+    "Front knuckles: no oil or grease weeping past the wiper seals",
+    "Propshaft joints and slip yokes greased",
+    "Spare wheel, jack and wheel brace on board",
+    "Recovery strap, shackles and tow points checked",
+    "Spare parts and fluids packed (see Overland)",
+    "Registration, insurance card and valid APK in the glovebox"
+   ]
+  },
+  {
+   "key": "offroad",
+   "name": "After off-road or deep water",
+   "why": "Mud, sand and water do their damage in the days after the fun.",
+   "items": [
+    "Hose mud and sand off the underbody, brakes and radiator",
+    "Diff, gearbox and transfer oil: milky means water got in",
+    "Axle breathers clear",
+    "Tyre sidewalls checked for cuts",
+    "Tie rod, drag link and steering damper straight",
+    "Brake hoses and lines undamaged",
+    "Propshafts greased again after water",
+    "Air filter blown out after dust",
+    "Shock absorbers and bump stops intact",
+    "Wheel nuts re-torqued"
+   ]
+  }
+ ],
+ "engineSpec": [
+  {
+   "label": "Engine",
+   "value": "1HD-FT, six cylinders in line, turbo diesel"
+  },
+  {
+   "label": "Displacement",
+   "value": "4,164 cc (bore 94 mm × stroke 100 mm)"
+  },
+  {
+   "label": "Valve gear",
+   "value": "Single overhead camshaft, 24 valves, belt-driven"
+  },
+  {
+   "label": "Injection",
+   "value": "Direct, mechanical injection pump"
+  },
+  {
+   "label": "Compression ratio",
+   "value": "18.6 : 1"
+  },
+  {
+   "label": "Factory power",
+   "value": "125 kW (170 pk) at 3,600 rpm"
+  },
+  {
+   "label": "Factory torque",
+   "value": "380 Nm at 2,500 rpm"
+  },
+  {
+   "label": "Firing order",
+   "value": "1-4-2-6-3-5"
+  },
+  {
+   "label": "Driveline",
+   "value": "5-speed manual, full-time 4WD, two-speed transfer"
+  },
+  {
+   "label": "Wheelbase",
+   "value": "2,850 mm"
+  },
+  {
+   "label": "Fuel tank",
+   "value": "About 95 L"
+  },
+  {
+   "label": "Factory tyre size",
+   "value": "275/70 R16"
+  }
+ ],
+ "fluids": [
+  {
+   "name": "Engine oil with filter",
+   "amount": "9.5 L",
+   "when": "Dec 2025 service (10 L of Castrol Edge 10W-60 bought in Dec 2024)"
+  },
+  {
+   "name": "Gearbox + transfer oil",
+   "amount": "5.5 L",
+   "when": "Dec 2024; 4.5 L at the Dec 2025 service"
+  },
+  {
+   "name": "Front differential",
+   "amount": "2.5 L",
+   "when": "Dec 2024, with the front axle rebuild"
+  },
+  {
+   "name": "Rear differential",
+   "amount": "3.5 L",
+   "when": "Dec 2024"
+  },
+  {
+   "name": "Coolant",
+   "amount": "10 L",
+   "when": "Dec 2024, with the new radiator and water pump"
+  },
+  {
+   "name": "Brake fluid, full flush",
+   "amount": "4 L",
+   "when": "Dec 2024 (Brembo)"
+  },
+  {
+   "name": "Power steering",
+   "amount": "1 L ATF",
+   "when": "Dec 2024, with the new pump"
+  }
+ ],
+ "gloveHints": [
+  "Tyre pressure, road",
+  "Tyre pressure, sand",
+  "Wheel nut torque",
+  "Engine oil I use",
+  "Roadside assistance number",
+  "Insurance policy number"
+ ],
+ "spares": [
+  {
+   "group": "2302",
+   "name": "Fuel filter ×3",
+   "pn": "23303-64010",
+   "qty": 3,
+   "why": "Bad diesel is the #1 overland failure"
+  },
+  {
+   "group": "1502",
+   "name": "Oil filter ×3",
+   "pn": "",
+   "qty": 3,
+   "why": "Plus 10 L oil for one change"
+  },
+  {
+   "group": "1703",
+   "name": "Air filter ×1",
+   "pn": "17801-61030",
+   "qty": 1,
+   "why": "Dusty pistes clog it fast"
+  },
+  {
+   "group": "1605",
+   "name": "V-belt set",
+   "pn": "",
+   "qty": 1,
+   "why": "Fan/alternator + A/C"
+  },
+  {
+   "group": "1603",
+   "name": "Radiator hoses, upper + lower",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "8716",
+   "name": "Heater hoses",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "4705",
+   "name": "Front brake pads",
+   "pn": "04465-60xxx",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "4707",
+   "name": "Rear brake pads",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "4708",
+   "name": "Flexible brake hose",
+   "pn": "",
+   "qty": 1,
+   "why": "One universal-length spare"
+  },
+  {
+   "group": "4505",
+   "name": "Tie-rod end",
+   "pn": "",
+   "qty": 1,
+   "why": "Most-bent part on rocky tracks"
+  },
+  {
+   "group": "4303",
+   "name": "Front wheel bearing + seal kit",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "3701",
+   "name": "Propshaft U-joint",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "3105",
+   "name": "Clutch slave cylinder repair kit",
+   "pn": "",
+   "qty": 1,
+   "why": "Cylinder is new (Dec 2025); kit is light"
+  },
+  {
+   "group": "4803",
+   "name": "Front shock absorber",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "8101",
+   "name": "H4 bulbs + fuses + relays",
+   "pn": "",
+   "qty": 1,
+   "why": ""
+  },
+  {
+   "group": "1106",
+   "name": "Timing belt kit",
+   "pn": "13568-19175",
+   "qty": 1,
+   "why": "Only if the trip runs past ~270,000 mi"
+  }
+ ]
+}

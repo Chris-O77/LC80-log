@@ -10,6 +10,7 @@ enum Sync {
 
 @main
 struct LATOYAApp: App {
+    @State private var app = AppState()
     let container: ModelContainer = {
         let schema = Schema(Store.models)
         // .automatic syncs through the iCloud container in the entitlements.
@@ -27,9 +28,11 @@ struct LATOYAApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environment(app)
                 .task { Backup.loadBundledDataIfNeeded(into: container.mainContext) }
         }
         .modelContainer(container)
+        .commands { LATOYACommands(app: app) }
         #if os(macOS)
         .defaultSize(width: 1180, height: 780)
         #endif
