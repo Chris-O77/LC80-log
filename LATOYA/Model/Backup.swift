@@ -42,6 +42,7 @@ enum Backup {
             let have = existing(OdometerReading.self) { "\($0.miles)" }
             if have.contains("\(m)") { r.skipped += 1 } else {
                 let x = OdometerReading()
+                x.uid = "odo-\(m)"
                 x.miles = m
                 x.date = Day.parse(str(o["date"])) ?? .now
                 x.source = str(o["src"])
@@ -230,6 +231,32 @@ enum Backup {
 
         try ctx.save()
         return r
+    }
+
+    // MARK: Bundled data
+
+    /// LATOYA's records as they stood on the web page (Resources/seed.json).
+    @MainActor
+    static func loadBundledData(into ctx: ModelContext) throws -> ImportResult {
+        guard let url = Bundle.main.url(forResource: "seed", withExtension: "json") else { throw Failure.notABackup }
+        return try importData(Data(contentsOf: url), into: ctx)
+    }
+
+    /// On the Mac's first launch with an empty store, load the bundled data.
+    /// Only the Mac does this automatically: if two devices did it before
+    /// iCloud had synced, each record would arrive twice. Other devices get
+    /// the data through iCloud, or with the button on the Data & sync screen.
+    @MainActor
+    static func loadBundledDataIfNeeded(into ctx: ModelContext) {
+        #if os(macOS)
+        let flag = "bundledDataLoaded-2026-12"
+        guard !UserDefaults.standard.bool(forKey: flag) else { return }
+        UserDefaults.standard.set(true, forKey: flag)
+        let entries = (try? ctx.fetchCount(FetchDescriptor<ServiceEntry>())) ?? 0
+        let wishes = (try? ctx.fetchCount(FetchDescriptor<WishItem>())) ?? 0
+        guard entries == 0, wishes == 0 else { return }
+        _ = try? loadBundledData(into: ctx)
+        #endif
     }
 
     // MARK: Export (same shape as the web page's backup)

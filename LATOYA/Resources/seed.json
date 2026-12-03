@@ -1,0 +1,815 @@
+{
+ "vehicle": {
+  "vin": "JT111TJ8207406387",
+  "frame": "HDJ80-7406387",
+  "model": "HDJ80R-GNMEWW",
+  "build": "02/1997",
+  "spec": "Right-hand drive",
+  "grade": "VX",
+  "market": "EU (Europe)",
+  "engine": "1HD-FT 4200 cc diesel turbo (24 valve)",
+  "body": "LUB lift-up back door",
+  "trans": "MTM 5-speed manual, floor shift",
+  "color": "1A6 Moonglow Pearl",
+  "trim": "LB10"
+ },
+ "exported": "2026-12-03T12:00:00Z",
+ "odometer": {
+  "date": "2026-11-05",
+  "miles": 227564,
+  "src": "your reading"
+ },
+ "intervals": {
+  "oil": {
+   "mo": 12
+  }
+ },
+ "log": [
+  {
+   "cost": 349.05,
+   "created": "2026-11-05",
+   "date": "2026-06-26",
+   "group": "",
+   "id": "mw3s1fqp2y9m0",
+   "invoice": "120463",
+   "items": "APK inspection including particulate counter (APKDD) x1\nDeregistration fee (AFMELD) x1\nLabour: changing wheels\nSmall materials (KM) x4\nReplacement transport x1",
+   "miles": null,
+   "resets": [
+    "oil",
+    "airf",
+    "apk"
+   ],
+   "shop": "Coast b.v.",
+   "title": "APK inspection and wheel change",
+   "zone": "eng"
+  },
+  {
+   "cost": 15,
+   "created": "2026-11-05",
+   "date": "2026-02-05",
+   "group": "8501",
+   "id": "mw3tjqctk2h1c",
+   "invoice": "",
+   "items": "Wiper blades",
+   "miles": 224000,
+   "resets": [
+    "wipers"
+   ],
+   "shop": "",
+   "title": "Wiper blades renewed",
+   "zone": "wiper"
+  }
+ ],
+ "fuel": [],
+ "snags": [],
+ "wishlist": [
+  {
+   "added": "2026-11-05",
+   "customId": "",
+   "group": "3308",
+   "id": "mw3wkucqv3yzp",
+   "name": "Oil pump, oil cooler & pipe (MTM)",
+   "note": "",
+   "pn": "",
+   "prio": "Normal",
+   "qty": 1,
+   "status": "research",
+   "terms": [
+    "land cruiser 1997 oil pump"
+   ]
+  },
+  {
+   "added": "2026-11-09",
+   "customId": "",
+   "group": "1301",
+   "id": "mw95jaqo4mkmd",
+   "name": "Crankshaft & piston",
+   "note": "",
+   "pn": "",
+   "prio": "Normal",
+   "qty": 1,
+   "status": "want"
+  },
+  {
+   "added": "2026-11-10",
+   "customId": "",
+   "group": "6754",
+   "id": "mwakyqseyhf7e",
+   "name": "Front door window regulator & hinge",
+   "note": "",
+   "pn": "",
+   "prio": "Normal",
+   "qty": 1,
+   "status": "want"
+  },
+  {
+   "added": "2026-11-11",
+   "customId": "",
+   "group": "4702",
+   "id": "mwbsc2lqtb0ud",
+   "name": "Brake master cylinder",
+   "note": "",
+   "pn": "",
+   "prio": "Normal",
+   "qty": 1,
+   "status": "want"
+  },
+  {
+   "added": "2026-11-12",
+   "customId": "",
+   "group": "2202",
+   "id": "mwdl7obshxu4q",
+   "name": "Injection pump assembly",
+   "note": "",
+   "pn": "",
+   "prio": "Normal",
+   "qty": 1,
+   "status": "want"
+  },
+  {
+   "added": "2026-11-05",
+   "group": "4705",
+   "id": "seed-pads",
+   "name": "Front brake pads",
+   "note": "",
+   "pn": "04465-60xxx",
+   "prio": "Trip spare",
+   "qty": 1,
+   "status": "research"
+  },
+  {
+   "added": "2026-11-05",
+   "group": "1106",
+   "id": "seed-tbelt",
+   "name": "Timing belt kit",
+   "note": "Belt done Dec 2024; carry as spare",
+   "pn": "13568-19175",
+   "prio": "Trip spare",
+   "qty": 1,
+   "status": "research"
+  }
+ ],
+ "research": [
+  {
+   "options": [
+    {
+     "country": "Netherlands/EU",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "BLUE PRINT ADT342124 Remblokkenset Vooras Land Cruiser 80 (J80) 4.2 TD, 4.2 TD 24V, 4.5 24V 1990-1997",
+     "kind": "Blue Print ADT342124 front pad set",
+     "price": 28.49,
+     "sec": "powertrain-chassis",
+     "seller": "AutoDoc NL",
+     "ship": "€9.95 shown on the page",
+     "shipEur": 9.95,
+     "stock": "Stock not shown",
+     "url": "https://www.google.com/search?tbm=shop&q=Front%20brake%20pads%20land%20cruiser%2080%201997",
+     "via": "live"
+    },
+    {
+     "country": "Netherlands",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "Remblokken voor Toyota Land Cruiser 80 4.2 TD (J8) 1992-1997 Vooras - ABS 36882",
+     "kind": "Front axle pads, ABS 36882, for 4.2 TD (J8) 1992-1997",
+     "price": 21.84,
+     "sec": "powertrain-chassis",
+     "seller": "RemDiscounter.nl",
+     "ship": "Free shipping shown on the page",
+     "shipEur": 0,
+     "stock": "Stock not shown",
+     "url": "https://www.google.com/search?tbm=shop&q=Front%20brake%20pads%20land%20cruiser%2080%201997",
+     "via": "live"
+    },
+    {
+     "country": "United Kingdom",
+     "cur": "GBP",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "FRONT BRAKE PADS SET for TOYOTA LAND CRUISER 80 4.2 TD 24V 1995-1997",
+     "kind": "Front pad set listed for 4.2 TD 24V 1995-1997",
+     "price": 43.45,
+     "sec": "powertrain-chassis",
+     "seller": "a2zmotorspares (eBay.co.uk)",
+     "ship": "£12.54 delivery shown; estimate about €15, plus possible import VAT/duty",
+     "shipEur": 15,
+     "stock": "Buy It Now, new",
+     "url": "https://www.ebay.co.uk/sch/i.html?_nkw=Front%20brake%20pads%20land%20cruiser%2080%201997",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "Rough Trax 4x4 · HDJ80R 1HD-FT parts",
+     "url": "https://www.roughtrax4x4.com/Toyota-Land-Cruiser-HDJ80R-Diesel-4200cc-24Valve-1HDFT/#vehicle-parts-section"
+    },
+    {
+     "shop": "All Four 4x4",
+     "url": "https://www.allfourx4.com.au/?rf=kw&kw=Front%20brake%20pads%2080%20series"
+    },
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Front%20brake%20pads%20land%20cruiser%2080%201997"
+    },
+    {
+     "shop": "eBay.co.uk",
+     "url": "https://www.ebay.co.uk/sch/i.html?_nkw=Front%20brake%20pads%20land%20cruiser%2080%201997"
+    },
+    {
+     "shop": "Google Shopping",
+     "url": "https://www.google.com/search?tbm=shop&q=Front%20brake%20pads%20land%20cruiser%2080%201997"
+    }
+   ],
+   "pn": "04465-60xxx",
+   "summary": "The Rough Trax page was only a bot-check screen and the All Four 4x4 page showed no brake pads, so neither could be used. The best fits come from eBay.co.uk and Google Shopping NL, which list new aftermarket front pad sets for the Land Cruiser 80 4.2 TD / 24V (1990-1997). No genuine Toyota 04465-60xxx pad set was found at a sensible price, so the options below are all aftermarket. Please check the pad part number against your VIN before ordering. The UK offers will probably incur import duty and VAT after Brexit, which is not included in my estimates.",
+   "title": "Front brake pads",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "0446560XXX"
+  },
+  {
+   "options": [
+    {
+     "country": "United Kingdom",
+     "cur": "GBP",
+     "eu": false,
+     "item": "Belt CAMB015 + hydraulic tensioner 13540-17011 + idler 13505-17020",
+     "kind": "Genuine Toyota kit 13568-YZZ16",
+     "notes": "Listed for HDJ80R/HDJ81 1HD-FT 24V 1/1995–1/1998",
+     "price": null,
+     "sec": "tool-engine-fuel",
+     "seller": "Rough Trax 4x4",
+     "ship": "FedEx / Parcelforce / DHL, price at checkout; est. €20–35 to NL",
+     "shipEur": 30,
+     "stock": "Same-day dispatch before 15:00 if in stock",
+     "url": "https://roughtrax4x4.com/genuine-toyota-cam-timing-belt-kit-1hdft-e-engine.html"
+    },
+    {
+     "country": "Canada",
+     "cur": "CAD",
+     "eu": false,
+     "item": "Timing belt 1HD-FT / 1HD-FTE, 105T × 25 mm",
+     "kind": "Sun Belt (Japanese OEM maker), belt only",
+     "price": 52.98,
+     "sec": "tool-engine-fuel",
+     "seller": "RADD Cruisers",
+     "ship": "Canada → NL, est. €30–45",
+     "shipEur": 35,
+     "stock": "Listed",
+     "url": "https://www.shopraddcruisers.ca/timing-belt-1hdft-1hdfte-105t-13568-19175.html"
+    },
+    {
+     "country": "Australia",
+     "cur": "AUD",
+     "eu": false,
+     "item": "Belt, hydraulic tensioner, idler pulley and seals (P000313)",
+     "kind": "Genuine kit",
+     "notes": "Fitment listed HDJ80 1995–98 1HD-FT 24v",
+     "price": 479,
+     "sec": "tool-engine-fuel",
+     "seller": "HD Automotive",
+     "ship": "Worldwide, cost at checkout; 2.0 kg, est. €60–90",
+     "shipEur": 75,
+     "stock": "6 in stock",
+     "url": "https://hdautomotive.com.au/product/genuine-1hd-ft-timing-belt-kit/",
+     "weight": "2.0 kg"
+    }
+   ],
+   "pn": "13568-19175",
+   "summary": "13568-19175 is the 105-tooth belt for the 24-valve 1HD-FT; a full job adds tensioner 13540-17011 and idler 13505-17020. Your belt was done 3 Dec 2024 at 212,702 mi, so this is a carry-along spare, not a job due now. Rough Trax ships from Bristol (UK) and their genuine kit is the closest source; the page showed no price, so check it there.",
+   "title": "Timing belt kit 1HD-FT 24V",
+   "updated": "2026-11-05",
+   "id": "1356819175"
+  },
+  {
+   "options": [
+    {
+     "country": "USA",
+     "cur": "USD",
+     "eu": false,
+     "item": "23303-64010 element sub-assy, fuel filter",
+     "kind": "Genuine Toyota",
+     "price": 41.64,
+     "sec": "tool-engine-fuel",
+     "seller": "ToyotaPartsDeal",
+     "ship": "US → NL by courier, est. €30–40 (check at checkout)",
+     "shipEur": 35,
+     "stock": "Listed for sale, MSRP $58.20",
+     "url": "https://www.toyotapartsdeal.com/oem/toyota~element~sub~assy~fuel~filter~23303-64010.html"
+    },
+    {
+     "country": "Ships from NZ, AU, TH, UK, US or CN warehouse",
+     "cur": "NZD",
+     "eu": false,
+     "item": "Fuel filter for Landcruiser HDJ80/HZJ80",
+     "kind": "Aftermarket, fits HDJ80/HZJ80 1HD-T, 1HD-FT, 1HZ 1990–98",
+     "notes": "Price likely NZD; brand not stated",
+     "price": 104.23,
+     "sec": "tool-engine-fuel",
+     "seller": "Kren Bits",
+     "ship": "From nearest warehouse; UK warehouse likely for NL, est. €15–25",
+     "shipEur": 20,
+     "stock": "Listed",
+     "url": "https://krenbits.com/products/em-fuel-filter-for-landcruiser-hdj80-hzj80-4-2l-1hd-t-1hd-ft-1hz-1990-1998"
+    },
+    {
+     "country": "Varies",
+     "cur": "EUR",
+     "eu": true,
+     "item": "Search: 23303-64010 genuine",
+     "kind": "Genuine Toyota, new old stock",
+     "price": null,
+     "sec": "tool-engine-fuel",
+     "seller": "eBay (several sellers)",
+     "ship": "Pick an EU-based seller to avoid import VAT",
+     "shipEur": null,
+     "stock": "Multiple listings",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=23303-64010"
+    }
+   ],
+   "pn": "23303-64010",
+   "summary": "Genuine Toyota 23303-64010 is the filter for the HDJ80 1HD-FT. Only one listing with a confirmed price ships to Europe; the Australian genuine stock is out of stock and ships to AUS/NZ only, so it is left out. Check eBay.de with the part number for an EU seller before ordering from the US.",
+   "title": "Fuel filter element",
+   "updated": "2026-11-05",
+   "id": "2330364010"
+  },
+  {
+   "options": [
+    {
+     "country": "Germany",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "Jc Premium Luftfilter TOYOTA LAND CRUISER 80 (_J8_) 4.2 TD 24V (HDJ80_)",
+     "kind": "Jc Premium air filter element",
+     "price": 14.98,
+     "sec": "tool-engine-fuel",
+     "seller": "reinhard-automotive (eBay.de)",
+     "ship": "Not stated on listing; estimate for small parcel to NL, seller location assumed Germany",
+     "shipEur": 6,
+     "stock": "New, price or best offer, stock not shown",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Air%20cleaner%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "Germany",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "Jc Premium Luftfilter TOYOTA LAND CRUISER 80 (_J8_) 4.2 TD 24V (HDJ80_)",
+     "kind": "Jc Premium air filter element",
+     "price": 20.2,
+     "sec": "tool-engine-fuel",
+     "seller": "autoteile_prime (eBay.de)",
+     "ship": "Not stated on listing; estimate for small parcel to NL, seller location assumed Germany",
+     "shipEur": 6,
+     "stock": "New, price or best offer, stock not shown",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Air%20cleaner%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "Germany",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "Champion Luftfilter TOYOTA LAND CRUISER 80 (_J8_) 4.2 TD (HDJ80)",
+     "kind": "Champion air filter element",
+     "price": 22.09,
+     "sec": "tool-engine-fuel",
+     "seller": "reinhard-automotive (eBay.de)",
+     "ship": "Not stated on listing; estimate for small parcel to NL, seller location assumed Germany",
+     "shipEur": 6,
+     "stock": "New, price or best offer, stock not shown; listing does not specify 24V, so confirm fitment",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Air%20cleaner%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Air%20cleaner%20land%20cruiser%2080%20HDJ80"
+    },
+    {
+     "shop": "Rough Trax 4x4 (UK)",
+     "url": "https://www.roughtrax4x4.com/catalogsearch/result/?q=Air%20cleaner%2080%20series"
+    }
+   ],
+   "pn": "",
+   "summary": "Page 0 (eBay.de) had several new air filter elements listed specifically for the Land Cruiser 80 4.2 TD HDJ80, including one explicitly for the 24V (HDJ80_) variant, which matches this 1HD-FT 24V. No genuine Toyota filter element was listed; the Toyota OEM items were only hoses, housings and other parts, so I skipped them. Page 1 (Rough Trax) only showed a bot-check page with no offers. Shipping is not stated on the eBay listings, so the shipping figures are my estimates, and the seller countries are not shown, so I assumed Germany based on the eBay.de listings; please confirm both before buying.",
+   "title": "Air cleaner",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "w_mw3rkoj8m1i3g"
+  },
+  {
+   "options": [
+    {
+     "country": "Japan",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Original",
+     "item": "TOYOTA Land Cruiser FJ80 HDJ80 Parking Brake Cable NEW OEM 46410-60560",
+     "kind": "Genuine Toyota parking brake cable",
+     "price": 69.39,
+     "sec": "powertrain-chassis",
+     "seller": "curious_lcc_japan (eBay.de)",
+     "ship": "Listed delivery 4.31 EUR; import VAT/duty to NL not included (estimate)",
+     "shipEur": 4.31,
+     "stock": "Buy It Now, new, free returns",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Parking%20brake%20%26%20cable%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "Japan",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Original",
+     "item": "Toyota Land Cruiser FJ80 HDJ80 Genuine Parking Brake Cable 46410-60440",
+     "kind": "Genuine Toyota parking brake cable",
+     "price": 92.17,
+     "sec": "powertrain-chassis",
+     "seller": "yorozu_japan (eBay.de)",
+     "ship": "Listed delivery 6.47 EUR; import VAT/duty to NL not included (estimate)",
+     "shipEur": 6.47,
+     "stock": "Buy It Now, new, free returns",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Parking%20brake%20%26%20cable%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "Japan",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Original",
+     "item": "Toyota Genuine Land Cruiser FJ80 HDJ80 Parking Brake Cable 46410-60560 OEM NEW",
+     "kind": "Genuine Toyota parking brake cable",
+     "price": 68.96,
+     "sec": "powertrain-chassis",
+     "seller": "jdm-direct-motors (eBay.de)",
+     "ship": "Listed delivery 24.78 EUR; import VAT/duty to NL not included (estimate)",
+     "shipEur": 24.78,
+     "stock": "Buy It Now, new, private seller, free returns",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Parking%20brake%20%26%20cable%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Parking%20brake%20%26%20cable%20land%20cruiser%2080%20HDJ80"
+    },
+    {
+     "shop": "Rough Trax 4x4 (UK)",
+     "url": "https://www.roughtrax4x4.com/catalogsearch/result/?q=Parking%20brake%20%26%20cable%2080%20series"
+    }
+   ],
+   "pn": "",
+   "summary": "Page 0 (eBay.de) lists many genuine Toyota parking brake cables for the FJ80/HDJ80, part numbers 46410-60560 and 46410-60440, mostly shipped from Japan or the UAE. Page 1 (Rough Trax) only showed a bot-check page, so it has no offers. Fitment doubt: the two part numbers are probably for different variants (e.g. LHD vs RHD, or different build dates), and the listings do not say which fits this RHD EU 02/1997 VIN. Please check the part number against the VIN with a Toyota dealer or EPC before ordering. Also, the UAE/Japan shipments come from outside the EU, so import VAT and possibly duty apply on top of the prices shown.",
+   "title": "Parking brake & cable",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "w_mw3s3j9jet0cw"
+  },
+  {
+   "options": [
+    {
+     "country": "China",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "22100-17600 Fuel Injection Pump for Toyota Land Cruiser 1HDT HDJ80 Engine",
+     "kind": "Unbranded new complete fuel injection pump (Denso-type ref. 096000-8570)",
+     "price": 664.99,
+     "sec": "tool-engine-fuel",
+     "seller": "sinocmpautoparts",
+     "ship": "Listed shipping EUR 10 from China; import VAT and customs not included, estimate EUR 140-160 extra",
+     "shipEur": 10,
+     "stock": "New, price shown with coupon, best offer possible",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Injection%20pump%20body%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "China",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "22100-17580 096000-8570 Fuel Injection Pump for Toyota Land Cruiser 1HDT HDJ80",
+     "kind": "Unbranded new complete fuel injection pump (Denso-type ref. 096000-8570)",
+     "price": 683.99,
+     "sec": "tool-engine-fuel",
+     "seller": "sinocmpautoparts",
+     "ship": "Listed shipping EUR 10 from China; import VAT and customs not included, estimate EUR 145-165 extra",
+     "shipEur": 10,
+     "stock": "New, price shown with coupon, 9 watchers",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Injection%20pump%20body%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    },
+    {
+     "country": "China",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "For Toyota Land Cruiser 1HDT HDJ80 22100-17580 Fuel Injection Pump 096000-8570",
+     "kind": "Unbranded new complete fuel injection pump (Denso-type ref. 096000-8570)",
+     "price": 676,
+     "sec": "tool-engine-fuel",
+     "seller": "noswer-auto",
+     "ship": "Listed shipping EUR 25 from China; import VAT and customs not included, estimate EUR 140-160 extra",
+     "shipEur": 25,
+     "stock": "New, best offer possible",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Injection%20pump%20body%20land%20cruiser%2080%20HDJ80",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Injection%20pump%20body%20land%20cruiser%2080%20HDJ80"
+    },
+    {
+     "shop": "Rough Trax 4x4 (UK)",
+     "url": "https://www.roughtrax4x4.com/catalogsearch/result/?q=Injection%20pump%20body%2080%20series"
+    }
+   ],
+   "pn": "",
+   "summary": "Only eBay.de returned usable results, with three new fuel injection pumps from Chinese sellers that are listed for the HDJ80 / 1HD-T. These are complete pumps, not a separate pump body, and none is shown as genuine Toyota or Denso, so they should be treated as aftermarket. Fitment is uncertain: the 1HD-FT 24V (1997) may need a different pump part number than the 22100-17580 and 22100-17600 listed, so check the number against the old pump's plate or a Toyota parts catalogue before ordering. Rough Trax (page 1) only showed a bot-check page, and a Chinese import to NL may incur VAT and customs on top of the prices shown.",
+   "title": "Injection pump body",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "w_mw3ty4nnwj1i4"
+  },
+  {
+   "options": [
+    {
+     "country": "United Arab Emirates",
+     "cur": "GBP",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Original",
+     "item": "11301-17030 OIL PUMP TOYOTA 1HZ 1HD-T & 1HD-FT FOR COASTER LAND CRUISER 4.2LTR",
+     "kind": "Toyota 1HD-T / 1HD-FT oil pump, new, listed as genuine OEM-type part 11301-17030",
+     "price": 128.26,
+     "sec": "powertrain-chassis",
+     "seller": "mag_engines (eBay UK)",
+     "ship": "Listed at £53.85 delivery, about 63 EUR; import VAT and duty to NL may apply (estimate)",
+     "shipEur": 63,
+     "stock": "Last one, 2 watchers",
+     "url": "https://www.ebay.co.uk/sch/i.html?_nkw=land%20cruiser%201997%20oil%20pump",
+     "via": "live"
+    },
+    {
+     "country": "Unknown (shipping cost shown suggests outside EU)",
+     "cur": "EUR",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Original",
+     "item": "Toyota Genuine 11301-17030 Oil Pump 1hd For Land Cruiser 4.2 Ltr",
+     "kind": "Toyota genuine oil pump 11301-17030 for 1HD Land Cruiser 4.2",
+     "price": 150,
+     "sec": "powertrain-chassis",
+     "seller": "eBay seller via Google Shopping (Toyota Genuine 11301-17030, 1HD)",
+     "ship": "Listed at 8.01 EUR shipping; price shown is plus tax, so import VAT may be added (estimate)",
+     "shipEur": 8,
+     "stock": "Not shown",
+     "url": "https://www.google.com/search?tbm=shop&q=land%20cruiser%201997%20oil%20pump",
+     "via": "live"
+    },
+    {
+     "country": "United Arab Emirates",
+     "cur": "GBP",
+     "eu": false,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "11301-17041 OIL PUMP TOYOTA 1HD-FTE FOR LAND CRUISER & COASTER 4.2 LTR DIESEL",
+     "kind": "Oil pump for 1HD-FTE (later 1HD-FTE engine), probably not an exact fit for the 24V 1HD-FT",
+     "price": 168,
+     "sec": "powertrain-chassis",
+     "seller": "mag_engines (eBay UK)",
+     "ship": "Listed at £44.50 delivery, about 52 EUR; import VAT and duty may apply (estimate)",
+     "shipEur": 52,
+     "stock": "4 watchers",
+     "url": "https://www.ebay.co.uk/sch/i.html?_nkw=land%20cruiser%201997%20oil%20pump",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "Rough Trax 4x4 · HDJ80R 1HD-FT parts",
+     "url": "https://www.roughtrax4x4.com/Toyota-Land-Cruiser-HDJ80R-Diesel-4200cc-24Valve-1HDFT/#vehicle-parts-section"
+    },
+    {
+     "shop": "All Four 4x4",
+     "url": "https://www.allfourx4.com.au/?rf=kw&kw=Oil%20pump%2C%20oil%20cooler%20%26%20pipe%20(MTM)%2080%20series"
+    },
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=land%20cruiser%201997%20oil%20pump"
+    },
+    {
+     "shop": "eBay.co.uk",
+     "url": "https://www.ebay.co.uk/sch/i.html?_nkw=land%20cruiser%201997%20oil%20pump"
+    },
+    {
+     "shop": "Google Shopping",
+     "url": "https://www.google.com/search?tbm=shop&q=land%20cruiser%201997%20oil%20pump"
+    }
+   ],
+   "pn": "",
+   "summary": "The Rough Trax page was blocked by a bot check, so no parts list was available, and the All Four 4x4 page showed no oil pump listings. The best matches come from eBay UK and Google Shopping, where 1HD-FT oil pump 11301-17030 is listed from several sellers. Part 11301-17030 is listed for 1HD-T and 1HD-FT, but the 24V 1HD-FT in this vehicle may use a different pump (11301-17041 is listed for 1HD-FTE), so confirm the part number against the VIN with the seller before ordering. Also note that the buyer asked for an oil pump, oil cooler and pipe set; only the pump itself was found, with no cooler or pipe offers.",
+   "title": "Oil pump, oil cooler & pipe (MTM)",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "w_mw3wkucqv3yzp"
+  },
+  {
+   "options": [
+    {
+     "country": "Lithuania",
+     "cur": "EUR",
+     "eu": true,
+     "found": "2026-11-05",
+     "grade": "Aftermarket",
+     "item": "RADLAGERSATZ VKBA 3726 for Toyota Land Cruiser 80 (Land Cruiser 80 1997)",
+     "kind": "SKF VKBA 3726 wheel bearing kit (hub bearing only, not a shaft or complete hub)",
+     "price": 105.63,
+     "sec": "powertrain-chassis",
+     "seller": "elartcom_autoteile (eBay.de)",
+     "ship": "Free international shipping per listing; estimate",
+     "shipEur": 0,
+     "stock": "New, Buy It Now; seller 99.7% positive (9,914)",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Rear%20axle%20shaft%20%26%20hub%20land%20cruiser%2080%20HDJ80%201997",
+     "via": "live"
+    }
+   ],
+   "pages": [
+    {
+     "shop": "eBay.de",
+     "url": "https://www.ebay.de/sch/i.html?_nkw=Rear%20axle%20shaft%20%26%20hub%20land%20cruiser%2080%20HDJ80%201997"
+    },
+    {
+     "shop": "Rough Trax 4x4 (UK)",
+     "url": "https://www.roughtrax4x4.com/catalogsearch/result/?q=Rear%20axle%20shaft%20%26%20hub%2080%20series"
+    }
+   ],
+   "pn": "",
+   "summary": "No rear axle shaft or hub offers for an HDJ80 were found. The eBay.de search returned 0 exact matches, and the listings shown were only loosely related items: oil seals, a wheel bearing kit, crankshaft seals and control arm bushings, none of which is an axle shaft or hub. The Rough Trax 4x4 page only showed a bot-check screen with no products. The one partial fit is the VKBA 3726 wheel bearing kit, which is a hub-related part and not a shaft or hub assembly. Its fitment to a 1997 HDJ80 rear axle should be confirmed with the seller before buying.",
+   "title": "Rear axle shaft & hub",
+   "updated": "2026-11-05",
+   "via": "Research now",
+   "id": "w_mw3ywq30qixoh"
+  }
+ ],
+ "custom": [
+  {
+   "added": "2026-11-05",
+   "brand": "Royalfab",
+   "cat": "Overland gear",
+   "id": "mw3t3x952vz6q",
+   "links": [
+    {
+     "label": "",
+     "url": "https://royalfab.co.uk/products/land-cruiser-80-series-stainless-steel-snorkel-kit?srsltid=AYCX9vKQsNLCMzZUY4ED4ma7mFdvbnUNDxo45Yu2piJMzQyYaEk1laVK"
+    }
+   ],
+   "name": "Snorkel",
+   "notes": "",
+   "pn": "",
+   "updated": "2026-11-05",
+   "zone": "hood"
+  },
+  {
+   "added": "2026-11-05",
+   "brand": "",
+   "cat": "Upgrade",
+   "id": "mw417g4mmc6rn",
+   "links": [],
+   "name": "Front Bumper",
+   "notes": "",
+   "pn": "",
+   "updated": "2026-11-05",
+   "zone": "frontEnd"
+  },
+  {
+   "added": "2026-11-05",
+   "brand": "",
+   "cat": "Upgrade",
+   "id": "mw418trot7f5a",
+   "links": [],
+   "name": "Winch",
+   "notes": "",
+   "pn": "",
+   "updated": "2026-11-05",
+   "zone": "frontEnd"
+  }
+ ],
+ "overland": [
+  {
+   "added": "2026-11-05",
+   "customId": "mw3t3x952vz6q",
+   "group": "",
+   "id": "mw3t49057p1b3",
+   "name": "Snorkel",
+   "note": "",
+   "packed": false,
+   "pn": "",
+   "qty": 1,
+   "type": "gear"
+  },
+  {
+   "added": "2026-11-05",
+   "customId": "",
+   "group": "2302",
+   "id": "mw3tbrtm0swt0",
+   "name": "Fuel filter ×3",
+   "note": "Bad diesel is the #1 overland failure",
+   "packed": false,
+   "pn": "23303-64010",
+   "qty": 3,
+   "type": "spare"
+  },
+  {
+   "added": "2026-11-05",
+   "customId": "",
+   "group": "1502",
+   "id": "mw3tcqth1pfgw",
+   "name": "Oil filter ×3",
+   "note": "Plus 10 L oil for one change",
+   "packed": false,
+   "pn": "",
+   "qty": 3,
+   "type": "spare"
+  },
+  {
+   "added": "2026-11-05",
+   "customId": "",
+   "group": "1703",
+   "id": "mw3tcswd70x3h",
+   "name": "Air filter ×1",
+   "note": "Dusty pistes clog it fast",
+   "packed": false,
+   "pn": "17801-61030",
+   "qty": 2,
+   "type": "spare"
+  }
+ ],
+ "partners": [
+  {
+   "city": "Ermelo",
+   "contact": "",
+   "country": "Netherlands",
+   "customerNo": "181565",
+   "email": "info@4x4centrumermelo.nl",
+   "hours": "",
+   "id": "ermelo",
+   "kvk": "97942863",
+   "match": [
+    "4x4 Centrum Ermelo"
+   ],
+   "name": "4x4 Centrum Ermelo",
+   "notes": "Pay within 8 days, quoting the customer number. Main garage for LATOYA since Dec 2024.",
+   "phone": "0341 420 807",
+   "postcode": "3852 AG",
+   "rate": "€ 80 per hour excl. VAT (2024–2025)",
+   "specialties": "4x4 and Land Cruiser specialist: axles, steering, brakes, engine, turbo and clutch work. Loan car available (RAV4, Dec 2025).",
+   "street": "Harderwijkerweg 128 A",
+   "type": "Land Cruiser specialist",
+   "website": "https://www.4x4centrumermelo.nl"
+  },
+  {
+   "city": "Leiden",
+   "contact": "",
+   "country": "Netherlands",
+   "customerNo": "01273",
+   "email": "leiden@hemcar.nl",
+   "hours": "",
+   "id": "hemcar",
+   "kvk": "27315481",
+   "match": [
+    "Hemcar"
+   ],
+   "name": "Hemcar Leiden",
+   "notes": "Quote invoice and debtor number when paying. Did the June 2024 APK and advised the steering pump, major service and brake lines.",
+   "phone": "071 810 0000",
+   "postcode": "2332 ED",
+   "rate": "€ 76 per hour excl. VAT (2024–2025)",
+   "specialties": "Defender, Land Rover specialist. APK inspection incl. smoke test, batteries, general repairs for all makes.",
+   "street": "Amphoraweg 3c",
+   "type": "Garage, all makes · APK",
+   "website": "https://www.hemcar.nl/"
+  }
+ ]
+}

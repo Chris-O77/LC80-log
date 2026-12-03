@@ -59,6 +59,10 @@ struct DataView: View {
             }
 
             Section {
+                Button("Load LATOYA's data (Dec 2026)", systemImage: "car.side") {
+                    do { message = try Backup.loadBundledData(into: ctx).summary }
+                    catch { message = "Couldn't load it: \(error.localizedDescription)" }
+                }
                 Button("Import a backup…", systemImage: "square.and.arrow.down") { importing = true }
                 Button("Export a backup…", systemImage: "square.and.arrow.up") {
                     do {
@@ -71,7 +75,7 @@ struct DataView: View {
             } header: {
                 Text("Backup")
             } footer: {
-                Text("To bring over your data from the LATOYA Garage web page: press Backup there, then import that file here. Do this on one device only; iCloud copies it to the others. Records that are already here are skipped.")
+                Text("The app has LATOYA's records built in, as they stood on 3 Dec 2026 (odometer 227,564 mi). The Mac loads them on first launch; iCloud copies them to your other devices. For anything newer from the LATOYA Garage web page, press Backup there and import that file here. Records already present are skipped.")
             }
         }
         .formStyle(.grouped)

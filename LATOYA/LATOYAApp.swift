@@ -27,6 +27,7 @@ struct LATOYAApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .task { Backup.loadBundledDataIfNeeded(into: container.mainContext) }
         }
         .modelContainer(container)
         #if os(macOS)

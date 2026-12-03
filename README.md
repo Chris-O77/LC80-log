@@ -28,7 +28,7 @@ You need Xcode 16 or later and the paid Apple Developer Program (for iCloud sync
 3. **iCloud.** In the same tab, the **iCloud** section should show *CloudKit* ticked with container `iCloud.com.chriso77.latoya`. If the container is red, press the **↻** refresh button, or **+** to create it. Also check that **Background Modes → Remote notifications** is listed. If a capability is missing, add it with **+ Capability**.
 4. **Run on the Mac.** At the top, set the run destination to **My Mac** and press **⌘R**.
 5. **Run on the iPhone.** Connect the phone with a cable, select it as the run destination and press **⌘R**. The first time, on the phone open *Settings → General → VPN & Device Management*, trust your developer certificate, and turn on *Developer Mode* if asked.
-6. **Bring your data over, once.** On the LATOYA Garage web page, press **Backup** to download `LATOYA backup <date>.json`. In the Mac app, go to **Data & sync** → **Import a backup…** and choose that file. Do this on **one** device only; iCloud copies it to the others within a minute or so.
+6. **Your data is built in.** The app includes LATOYA's records as of 3 Dec 2026 (odometer 227,564 mi, work entries, wish list, own parts, overland kit, garages, price research). The Mac loads them on its first launch and iCloud copies them to the iPhone. If you need them on a device straight away, use **Data & sync → Load LATOYA's data**. For newer changes made on the web page, press **Backup** there and use **Import a backup…**.
 
 Use the same Apple ID on every device. iCloud sync does not work in the iOS Simulator unless you sign in to iCloud there too.
 
@@ -45,6 +45,7 @@ LATOYA/
     Backup.swift           Import/export of the web page's backup JSON
   Views/                   One file per screen plus shared pieces (Common.swift)
   Resources/reference.json Generated from the web page's data
+  Resources/seed.json      LATOYA's own records, loaded on first launch
   Assets.xcassets          App icon, accent colour, photos of the truck
 ```
 
