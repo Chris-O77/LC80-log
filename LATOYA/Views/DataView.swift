@@ -24,15 +24,24 @@ struct DataView: View {
     var body: some View {
         Form {
             Section {
-                Label(iCloudSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud",
-                      systemImage: iCloudSignedIn ? "checkmark.icloud" : "xmark.icloud")
-                    .foregroundStyle(iCloudSignedIn ? Color.green : Color.orange)
+                if Sync.iCloudEnabled {
+                    Label(iCloudSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud",
+                          systemImage: iCloudSignedIn ? "checkmark.icloud" : "xmark.icloud")
+                        .foregroundStyle(iCloudSignedIn ? Color.green : Color.orange)
+                } else {
+                    Label("Saved on this device only", systemImage: "internaldrive")
+                        .foregroundStyle(.secondary)
+                }
             } header: {
                 Text("Sync")
             } footer: {
-                Text(iCloudSignedIn
-                     ? "Everything you add is saved on this device first and synced through your private iCloud when there's a connection. Use the same Apple ID on your Mac and iPhone."
-                     : "Data stays on this device. Sign in to iCloud in Settings to sync between your Mac and iPhone.")
+                if !Sync.iCloudEnabled {
+                    Text("iCloud sync between Mac and iPhone is switched off in this build. It needs the paid Apple Developer Program; see the README to turn it on. Your data is kept and will sync once it's on.")
+                } else if iCloudSignedIn {
+                    Text("Everything you add is saved on this device first and synced through your private iCloud when there's a connection. Use the same Apple ID on your Mac and iPhone.")
+                } else {
+                    Text("Data stays on this device. Sign in to iCloud in Settings to sync between your Mac and iPhone.")
+                }
             }
 
             Section {

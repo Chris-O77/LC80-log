@@ -15,9 +15,19 @@ A native maintenance log for LATOYA, a 1997 Toyota Land Cruiser HDJ80R VX (JD-11
 
 Round 2 will add the parts catalogue, wish list, overland kit, garages, checklists, specs and Land Cruiser facts. The importer already brings that data over, so nothing is lost in the meantime.
 
+## iCloud sync: currently off
+
+Sync needs the paid Apple Developer Program (€99/year); a free Apple ID ("Personal Team") can't sign an app with iCloud. Until then the app saves on each device separately. To turn sync on after joining:
+
+1. Copy `Support/iCloud/LATOYA.entitlements` and `Support/iCloud/LATOYA-macOS.entitlements` over the two files with the same names in `LATOYA/`.
+2. In `LATOYA/LATOYAApp.swift`, set `iCloudEnabled = true`.
+3. In Signing & Capabilities, pick the paid team and check the iCloud container (step 3 below).
+
+Data you entered before stays and is uploaded on the first run with sync on. Import a backup on one device only.
+
 ## First-time setup on your Mac
 
-You need Xcode 16 or later and a paid Apple Developer Program membership (iCloud sync requires one).
+You need Xcode 16 or later. A free Apple ID works while sync is off; iCloud sync needs the paid Apple Developer Program.
 
 1. **Open the project.** In Xcode: *Clone Git Repository…* → `https://github.com/Chris-O77/lc80-log`. Then open `LATOYA.xcodeproj`.
 2. **Signing.** Click the blue **LATOYA** project → target **LATOYA** → **Signing & Capabilities**. Under *Team*, pick your developer team. If Xcode says the bundle identifier is taken, change `com.chriso77.latoya` to something of your own. Then change the container in the next step to match: `iCloud.<your bundle id>`.
