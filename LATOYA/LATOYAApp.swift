@@ -5,7 +5,7 @@ import SwiftData
 /// set this to true and copy the two files from Support/iCloud/ over
 /// LATOYA/LATOYA.entitlements and LATOYA/LATOYA-macOS.entitlements (see README).
 enum Sync {
-    static let iCloudEnabled = false
+    static let iCloudEnabled = true
 }
 
 @main
