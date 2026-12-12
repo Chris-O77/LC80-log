@@ -141,7 +141,8 @@ enum Backup {
             w.partNumber = str(d["pn"])
             w.qty = int(d["qty"]) ?? 1
             w.priority = str(d["prio"]).isEmpty ? "Normal" : str(d["prio"])
-            w.status = str(d["status"]).isEmpty ? "research" : str(d["status"])
+            let st = str(d["status"]).lowercased()
+            w.status = ["want", "research", "ordered", "fitted"].contains(st) ? st : (st.isEmpty ? "research" : "want")
             w.note = str(d["note"])
             w.searchTerms = strings(d["terms"]).joined(separator: "\n")
             w.customId = str(d["customId"])

@@ -2,9 +2,9 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// Offers found by "Research now" on the web page (stored as StoredBlob "research/<key>").
-struct Research: Decodable {
-    struct Offer: Decodable, Hashable {
+/// Offers found by "Research now" in the apps or on the web page (stored as StoredBlob "research/<key>").
+struct Research: Codable {
+    struct Offer: Codable, Hashable {
         var seller: String?
         var country: String?
         var cur: String?
@@ -100,12 +100,12 @@ struct WishListView: View {
                     EmptyState(title: "Your wish list is empty", systemImage: "heart",
                                message: "Pick groups in the parts catalog or add items from the overland spares.")
                 }
-                ForEach(open) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }) }
+                ForEach(open) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }, blobs: blobs) }
                 if !done.isEmpty {
                     Text("Fitted").font(.lTitle3.weight(.semibold)).padding(.top, 8)
-                    ForEach(done) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }) }
+                    ForEach(done) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }, blobs: blobs) }
                 }
-                Text("Rates used: 1 USD ≈ €0.86, 1 GBP ≈ €1.14, 1 AUD ≈ €0.56, 1 CAD ≈ €0.62. Shipments from outside the EU pay 21% Dutch VAT on goods plus transport, and the carrier adds about €15 handling. “Research now” runs on the LATOYA Garage web page; its results arrive here through a backup import.")
+                Text("Rates used: 1 USD ≈ €0.86, 1 GBP ≈ €1.14, 1 AUD ≈ €0.56, 1 CAD ≈ €0.62. Shipments from outside the EU pay 21% Dutch VAT on goods plus transport, and the carrier adds about €15 handling. “Research now” reads the shop pages and uses Apple Intelligence on this device to pick the best offers; results sync to your other devices. Research done on the web page arrives through a backup import.")
                     .font(.lCaption).foregroundStyle(Theme.muted)
             }
             .padding()
@@ -135,12 +135,27 @@ private struct WishCard: View {
     @Bindable var item: WishItem
     let research: Research?
     let custom: CustomPart?
+    let blobs: [StoredBlob]
 
     @Environment(AppState.self) private var app
     @Environment(\.modelContext) private var ctx
     @State private var showOffers = false
     @State private var newTerm = ""
     @State private var qtyText = ""
+    @State private var researchTask: Task<Void, Never>?
+    @State private var researchMsg: String?
+    @State private var confirmStatus: String?
+    @State private var loggingFitted = false
+
+    private var researching: Bool { researchTask != nil }
+
+    /// Ordered and Fitted are asked for first; Fitted also logs the work.
+    private var statusBinding: Binding<String> {
+        Binding(get: { item.status }, set: { new in
+            guard new != item.status else { return }
+            if new == "ordered" || new == "fitted" { confirmStatus = new } else { item.status = new }
+        })
+    }
 
     private let statuses = ["want", "research", "ordered", "fitted"]
     private func statusLabel(_ s: String) -> String {
@@ -165,7 +180,7 @@ private struct WishCard: View {
                     .font(.lCaption).foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Picker("Status", selection: $item.status) {
+                Picker("Status", selection: statusBinding) {
                     ForEach(statuses, id: \.self) { Text(statusLabel($0)).tag($0) }
                 }
                 .pickerStyle(.segmented)
@@ -195,6 +210,14 @@ private struct WishCard: View {
             HStack {
                 Button(showOffers ? "Hide offers" : "Find & buy") { showOffers.toggle() }
                     .buttonStyle(.webPrimary)
+                if researching {
+                    Button("Stop") { researchTask?.cancel() }.buttonStyle(.web)
+                    ProgressView().controlSize(.small)
+                } else {
+                    Button("Research now") { startResearch() }
+                        .buttonStyle(.web)
+                        .help("Check the specialists, eBay and other shops for this part")
+                }
                 if let n = research?.options?.count, n > 0 {
                     Pill(text: "\(n) offer\(n == 1 ? "" : "s") researched" + (Day.parse(research?.updated).map { " " + $0.dayText } ?? ""), color: Theme.ok)
                 } else if item.status == "research" {
@@ -204,10 +227,61 @@ private struct WishCard: View {
                 Button("Remove", role: .destructive) { ctx.delete(item) }.controlSize(.small)
             }
 
+            if let m = researchMsg {
+                Text(m).font(.lCaption).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+            }
+
             if showOffers { offers }
         }
         .padding(14)
         .cardBackground()
+        .confirmationDialog(confirmTitle, isPresented: Binding(get: { confirmStatus != nil }, set: { if !$0 { confirmStatus = nil } }),
+                            titleVisibility: .visible) {
+            if confirmStatus == "ordered" {
+                Button("Mark as ordered") { item.status = "ordered"; confirmStatus = nil }
+            } else {
+                Button("Log the work and mark as fitted") { confirmStatus = nil; loggingFitted = true }
+                Button("Mark as fitted without logging") { item.status = "fitted"; confirmStatus = nil }
+            }
+            Button("Cancel", role: .cancel) { confirmStatus = nil }
+        } message: {
+            Text(confirmStatus == "ordered"
+                 ? "\(item.name) moves to Ordered. You can change it back at any time."
+                 : "\(item.name) leaves the open list and moves to Fitted. Logging it adds a work entry, so it also shows on Work done and in the service history.")
+        }
+        .sheet(isPresented: $loggingFitted) {
+            EntryForm(entry: nil,
+                      preset: .init(title: "Fitted: \(item.name)", resets: [], group: item.group),
+                      onSave: { item.status = "fitted" })
+        }
+        .onDisappear { researchTask?.cancel() }
+    }
+
+    private var confirmTitle: String {
+        confirmStatus == "ordered" ? "Mark this part as ordered?" : "Mark this part as fitted?"
+    }
+
+    private func startResearch() {
+        if item.status == "want" { item.status = "research" }
+        researchMsg = "Getting ready"
+        let key = "research/" + (item.researchKeys.first ?? ("w_" + item.uid))
+        let name = item.name, pn = item.partNumber, qty = item.qty, quality = item.quality, terms = item.terms
+        researchTask = Task { @MainActor in
+            do {
+                let r = try await ResearchEngine.run(name: name, pn: pn, qty: qty, quality: quality, terms: terms) { msg in
+                    researchMsg = msg
+                }
+                Blob.write(key, r, blobs: blobs, ctx: ctx)
+                if item.status == "research" { item.status = "want" }
+                researchMsg = "Done: \(r.options?.count ?? 0) offer\((r.options?.count ?? 0) == 1 ? "" : "s") found."
+                showOffers = true
+            } catch is CancellationError {
+                researchMsg = "Stopped."
+            } catch {
+                researchMsg = error.localizedDescription
+            }
+            researchTask = nil
+        }
     }
 
     @ViewBuilder
