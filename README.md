@@ -81,3 +81,7 @@ LATOYA/
 - The odometer reads **miles**; km is shown alongside (× 1.609344).
 - The bundled invoices live in `reference.json`, not in iCloud, so they can never be duplicated by syncing.
 - CloudKit schema: while you run from Xcode the app uses the iCloud *development* environment. Before a TestFlight or App Store build, deploy the schema to production in the CloudKit Console.
+
+## Look and feel
+
+The apps use the same design as the LATOYA Garage web page: on the Mac you get the dark sidebar with the yellow plate, the top bar with search, the odometer and **+ Add**, and the same dashboard. Colours, fonts and the shapes of cards, pills and buttons live in `LATOYA/Views/Theme.swift`. The typefaces (Archivo Narrow, IBM Plex Sans and IBM Plex Mono, all under the SIL Open Font License) ship in `LATOYA/Resources/Fonts` and are registered when the app starts.

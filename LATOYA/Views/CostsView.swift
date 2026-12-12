@@ -36,6 +36,13 @@ struct CostsView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                PageHeader(page: .costs) {
+                    Button("Export service history", systemImage: "tablecells") {
+                        csv = JSONFile(data: Data(csvText(visits).utf8))
+                        exporting = true
+                    }
+                    .buttonStyle(.web)
+                }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
                     Card { Stat(label: "Total on work", value: total.euro0, detail: "\(visits.count) visits") }
                     Card { Stat(label: "Per month", value: (total / Double(months)).euro0, detail: "over \(months) months") }
@@ -51,14 +58,14 @@ struct CostsView: View {
                     Card(title: "Per year", systemImage: "chart.bar") {
                         Chart(byYear) { y in
                             BarMark(x: .value("Year", y.year), y: .value("Spent", y.total))
-                                .annotation(position: .top) { Text(y.total.euro0).font(.caption2).foregroundStyle(.secondary) }
+                                .annotation(position: .top) { Text(y.total.euro0).font(.lCaption2).foregroundStyle(Theme.muted) }
                         }
                         .frame(height: 200)
                     }
                     Card(title: "Per shop", systemImage: "building.2") {
                         Chart(Array(byShop)) { s in
                             BarMark(x: .value("Spent", s.total), y: .value("Shop", s.shop))
-                                .annotation(position: .trailing) { Text(s.total.euro0).font(.caption2).foregroundStyle(.secondary) }
+                                .annotation(position: .trailing) { Text(s.total.euro0).font(.lCaption2).foregroundStyle(Theme.muted) }
                         }
                         .chartXAxis(.hidden)
                         .frame(height: CGFloat(max(1, byShop.count)) * 34 + 20)
@@ -76,17 +83,17 @@ struct CostsView: View {
                         GridRow {
                             Text("Date"); Text("Shop"); Text("Miles"); Text("What"); Text("Amount").gridColumnAlignment(.trailing)
                         }
-                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        .font(.lCaption.weight(.semibold)).foregroundStyle(Theme.muted)
                         Divider()
                         ForEach(rows) { v in
                             GridRow {
                                 Text(v.date.dayText)
                                 Text(v.shop)
                                 Text(v.miles.map { $0.formatted() } ?? "—").monospacedDigit()
-                                Text(v.note).lineLimit(2).foregroundStyle(.secondary)
+                                Text(v.note).lineLimit(2).foregroundStyle(Theme.muted)
                                 Text(v.total.euro).monospacedDigit()
                             }
-                            .font(.callout)
+                            .font(.lCallout)
                         }
                     }
                 }
@@ -94,14 +101,6 @@ struct CostsView: View {
             .padding()
         }
         .navigationTitle("Costs")
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Export service history", systemImage: "tablecells") {
-                    csv = JSONFile(data: Data(csvText(visits).utf8))
-                    exporting = true
-                }
-            }
-        }
         .fileExporter(isPresented: $exporting, document: csv, contentType: .commaSeparatedText,
                       defaultFilename: "LATOYA service history \(Day.string(.now)).csv") { _ in }
     }

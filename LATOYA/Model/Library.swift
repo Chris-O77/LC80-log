@@ -92,9 +92,9 @@ struct PowerSetup: Decodable, Identifiable, Hashable {
 
     var color: Color {
         switch key {
-        case "std": Color(red: 0.42, green: 0.47, blue: 0.52)
-        case "tb": Color(red: 0.72, green: 0.40, blue: 0.10)
-        default: Color(red: 0.12, green: 0.44, blue: 0.55)
+        case "std": Theme.cStd
+        case "tb": Theme.cTb
+        default: Theme.cIc
         }
     }
 
@@ -177,9 +177,8 @@ struct WorkJob: Identifiable {
     var visitKey: String { entry.map { "u:" + $0.uid } ?? "inv:" + invoice }
 
     var pinColor: Color {
-        if isMine { return .green }
-        return Calendar.current.component(.year, from: date) <= 2024
-            ? Color(red: 0.31, green: 0.50, blue: 0.66) : Color(red: 0.88, green: 0.48, blue: 0.12)
+        if isMine { return Theme.pinUser }
+        return Calendar.current.component(.year, from: date) <= 2024 ? Theme.pinOld : Theme.pin
     }
 }
 

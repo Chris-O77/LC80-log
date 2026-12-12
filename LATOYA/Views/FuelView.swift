@@ -12,6 +12,14 @@ struct FuelView: View {
         let stats = FuelStats(fuel)
         List {
             Section {
+                PageHeader(page: .fuel) {
+                    Button("Add fill-up", systemImage: "plus") { adding = true }.buttonStyle(.webPrimary)
+                }
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            Section {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), alignment: .topLeading)], alignment: .leading, spacing: 12) {
                     Stat(label: "Average", value: stats.average.map { "\(numberText($0, digits: 1)) L/100" } ?? "—",
                          detail: stats.average.map { "\(numberText(282.481 / $0, digits: 1)) mpg (UK)" } ?? "After two full tanks")
@@ -37,18 +45,18 @@ struct FuelView: View {
                         Button { editing = f } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(f.date.dayText).font(.body.weight(.medium))
+                                    Text(f.date.dayText).font(.lBody.weight(.medium))
                                     Text([f.miles.milesText, f.note.isEmpty ? nil : f.note].compactMap { $0 }.joined(separator: " · "))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.lCaption).foregroundStyle(Theme.muted)
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text("\(numberText(f.litres)) L" + (f.cost.map { " · \($0.euro)" } ?? ""))
                                         .monospacedDigit()
                                     if let l = row.litresPer100 {
-                                        Text("\(numberText(l, digits: 1)) L/100 km").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+                                        Text("\(numberText(l, digits: 1)) L/100 km").font(.lCaption.weight(.semibold)).foregroundStyle(Color.accentColor)
                                     } else if !f.full {
-                                        Text("partial").font(.caption).foregroundStyle(.secondary)
+                                        Text("partial").font(.lCaption).foregroundStyle(Theme.muted)
                                     }
                                 }
                             }
@@ -63,11 +71,6 @@ struct FuelView: View {
             }
         }
         .navigationTitle("Fuel log")
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button("Add fill-up", systemImage: "plus") { adding = true }
-            }
-        }
         .sheet(isPresented: $adding) { FuelForm(entry: nil) }
         .sheet(item: $editing) { FuelForm(entry: $0) }
     }

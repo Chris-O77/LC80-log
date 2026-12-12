@@ -71,8 +71,16 @@ struct CatalogView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("All \(c.groups.count) parts groups for your VIN (Toyota EPC 791540). Each card shows where the part lives on LATOYA. Open a group for the official diagram, known part numbers and its history; tick groups to add them to the wish list or the overland spares.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .catalog) {
+                    HStack(spacing: 8) {
+                        #if os(macOS)
+                        SearchField(text: $query, prompt: "Name, group code or part number")
+                            .frame(width: 260)
+                        #endif
+                        Button("Add custom part", systemImage: "star.badge.plus") { addingCustom = true }
+                            .buttonStyle(.web)
+                    }
+                }
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         Chip(title: "All", on: section == "all") { section = "all" }
@@ -110,13 +118,10 @@ struct CatalogView: View {
             }
             .padding()
         }
+        #if os(iOS)
         .searchable(text: $query, prompt: "Name, group code or part number")
+        #endif
         .navigationTitle("Parts catalog")
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Add custom part", systemImage: "star.badge.plus") { addingCustom = true }
-            }
-        }
         .safeAreaInset(edge: .bottom) {
             if !selected.isEmpty { selectionBar }
         }
@@ -151,8 +156,8 @@ struct CatalogView: View {
 
     private func sectionHeader(_ title: String, _ detail: String, icon: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Label(title, systemImage: icon).font(.title3.weight(.semibold))
-            Text(detail).foregroundStyle(.secondary)
+            Label(title, systemImage: icon).font(.lTitle3.weight(.semibold))
+            Text(detail).foregroundStyle(Theme.muted)
         }
         .padding(.top, 6)
     }
@@ -170,7 +175,7 @@ struct CatalogView: View {
                         if isSel { selected.remove(g.code) } else { selected.insert(g.code) }
                     } label: {
                         Image(systemName: isSel ? "checkmark.circle.fill" : "circle")
-                            .font(.title3)
+                            .font(.lTitle3)
                             .foregroundStyle(isSel ? Color.accentColor : .white)
                             .shadow(radius: 2)
                     }
@@ -179,18 +184,19 @@ struct CatalogView: View {
                     .help("Select")
                 }
             VStack(alignment: .leading, spacing: 4) {
-                Text(g.code).font(.caption.monospaced()).foregroundStyle(.secondary)
-                Text(g.name).font(.subheadline.weight(.medium)).lineLimit(2, reservesSpace: true)
+                Text(g.code).font(Theme.mono(12)).foregroundStyle(Theme.muted)
+                Text(g.name).font(.lSubheadline.weight(.medium)).lineLimit(2, reservesSpace: true)
                 FlowLayout(spacing: 4) {
-                    if let r = renewed { Pill(text: "Renewed \(Calendar.current.component(.year, from: r))", color: .green) }
-                    if known > 0 { Pill(text: "\(known) part no.", color: .accentColor) }
-                    if onWish { Pill(text: "On wish list", color: .orange) }
+                    if let r = renewed { Pill(text: "Renewed \(Calendar.current.component(.year, from: r))", color: Theme.ok) }
+                    if known > 0 { Pill(text: "\(known) part no.", color: Theme.accent) }
+                    if onWish { Pill(text: "On wish list", color: Theme.warn) }
                 }
             }
             .padding(10)
         }
-        .background(.background.secondary)
+        .background(Theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.line))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(isSel ? Color.accentColor : .clear, lineWidth: 2))
         .contentShape(Rectangle())
         .onTapGesture { app.openGroup = g.code }
@@ -200,27 +206,28 @@ struct CatalogView: View {
         VStack(alignment: .leading, spacing: 0) {
             ZoneThumb(zone: p.zone.isEmpty ? "cabin" : p.zone).frame(height: 96)
             VStack(alignment: .leading, spacing: 4) {
-                Text(p.partNumber.isEmpty ? "custom" : p.partNumber).font(.caption.monospaced()).foregroundStyle(.secondary)
-                Text(p.name).font(.subheadline.weight(.medium)).lineLimit(2, reservesSpace: true)
+                Text(p.partNumber.isEmpty ? "custom" : p.partNumber).font(Theme.mono(12)).foregroundStyle(Theme.muted)
+                Text(p.name).font(.lSubheadline.weight(.medium)).lineLimit(2, reservesSpace: true)
                 FlowLayout(spacing: 4) {
-                    if !p.brand.isEmpty { Pill(text: p.brand, color: .gray) }
-                    if !p.linkList.isEmpty { Pill(text: "\(p.linkList.count) link\(p.linkList.count == 1 ? "" : "s")", color: .accentColor) }
-                    if wish.contains(where: { $0.customId == p.uid }) { Pill(text: "On wish list", color: .orange) }
+                    if !p.brand.isEmpty { Pill(text: p.brand, color: Theme.muted) }
+                    if !p.linkList.isEmpty { Pill(text: "\(p.linkList.count) link\(p.linkList.count == 1 ? "" : "s")", color: Theme.accent) }
+                    if wish.contains(where: { $0.customId == p.uid }) { Pill(text: "On wish list", color: Theme.warn) }
                 }
             }
             .padding(10)
         }
-        .background(.background.secondary)
+        .background(Theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.line))
         .contentShape(Rectangle())
         .onTapGesture { editingCustom = p }
     }
 
     private var selectionBar: some View {
         HStack {
-            Text("\(selected.count) group\(selected.count == 1 ? "" : "s") selected").font(.headline)
+            Text("\(selected.count) group\(selected.count == 1 ? "" : "s") selected").font(.lHeadline)
             Text(selected.sorted().prefix(4).compactMap { c.group($0)?.name }.joined(separator: ", "))
-                .lineLimit(1).foregroundStyle(.secondary)
+                .lineLimit(1).foregroundStyle(Theme.muted)
             Spacer()
             Button("Clear") { selected.removeAll() }
             Button("Add to spare parts") {
@@ -237,7 +244,7 @@ struct CatalogView: View {
                 selected.removeAll()
                 toast = "Added \(n) to wish list"
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.webPrimary)
         }
         .padding(12)
         .background(.bar)
@@ -281,12 +288,12 @@ struct GroupSheet: View {
                             ForEach(known, id: \.pn) { p in
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack {
-                                        Text(p.pn).font(.body.monospaced()).textSelection(.enabled)
+                                        Text(p.pn).font(Theme.mono(14)).textSelection(.enabled)
                                         Spacer()
                                         CopyButton(text: p.pn)
                                     }
-                                    Text(p.name).font(.subheadline)
-                                    Text(p.src).font(.caption).foregroundStyle(.secondary)
+                                    Text(p.name).font(.lSubheadline)
+                                    Text(p.src).font(.lCaption).foregroundStyle(Theme.muted)
                                     HStack {
                                         Button("Add to wish list") {
                                             Lists.addWish(ctx, group: code, name: p.name, pn: p.pn)
@@ -297,7 +304,7 @@ struct GroupSheet: View {
                                                 ? "Added to spare parts" : "Already on spare parts"
                                         }
                                     }
-                                    .buttonStyle(.bordered)
+                                    .buttonStyle(.web)
                                     .controlSize(.small)
                                 }
                                 .padding(.vertical, 2)
@@ -314,27 +321,27 @@ struct GroupSheet: View {
                                 Lists.addWish(ctx, group: code, name: name.isEmpty ? g.name : name, pn: pn, qty: parseMiles(qty) ?? 1)
                                 toast = "Added to wish list"
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.webPrimary)
                             Button("Add to spare parts") {
                                 toast = Lists.addOverland(ctx, kind: "spare", group: code, name: name.isEmpty ? g.name : name,
                                                           pn: pn, qty: parseMiles(qty) ?? 1) ? "Added to spare parts" : "Already on spare parts"
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.web)
                         }
                     }
 
                     Section("History on this car") {
                         if history.isEmpty {
-                            Text("Nothing from this group appears on your invoices.").foregroundStyle(.secondary)
+                            Text("Nothing from this group appears on your invoices.").foregroundStyle(Theme.muted)
                         }
                         ForEach(history) { j in
                             HStack {
                                 VStack(alignment: .leading) {
-                                    Text(j.title).font(.subheadline.weight(.medium))
-                                    Text("\(j.date.dayText) · \(j.shop)").font(.caption).foregroundStyle(.secondary)
+                                    Text(j.title).font(.lSubheadline.weight(.medium))
+                                    Text("\(j.date.dayText) · \(j.shop)").font(.lCaption).foregroundStyle(Theme.muted)
                                 }
                                 Spacer()
-                                if let m = j.miles { Text(m.milesText).font(.caption).monospacedDigit().foregroundStyle(.secondary) }
+                                if let m = j.miles { Text(m.milesText).font(.lCaption).monospacedDigit().foregroundStyle(Theme.muted) }
                             }
                         }
                     }
@@ -385,7 +392,7 @@ struct CustomPartSheet: View {
                     if !cats.isEmpty {
                         FlowLayout(spacing: 5) {
                             ForEach(cats, id: \.self) { c in
-                                Button(c) { category = c }.buttonStyle(.bordered).controlSize(.mini)
+                                Button(c) { category = c }.buttonStyle(.web).controlSize(.mini)
                             }
                         }
                     }

@@ -35,8 +35,9 @@ struct PartnersView: View {
         let visits = ShopVisit.all(entries: entries)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("The garages and suppliers you work with: address, route, phone, customer number and what they're good at. Visits and spend come from the invoices and your work log.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .partners) {
+                    Button("Add partner", systemImage: "plus") { adding = true }.buttonStyle(.web)
+                }
                 if partners.isEmpty {
                     EmptyState(title: "No partners yet", systemImage: "mappin.and.ellipse",
                                message: "Add the garage you use, or import a backup from the web page.")
@@ -51,11 +52,6 @@ struct PartnersView: View {
             .padding()
         }
         .navigationTitle("Partners")
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Add partner", systemImage: "plus.circle") { adding = true }
-            }
-        }
         .sheet(item: $editing) { PartnerForm(partner: $0) }
         .sheet(isPresented: $adding) { PartnerForm(partner: nil) }
     }
@@ -80,8 +76,8 @@ private struct PartnerCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(p.name).font(.title3.weight(.semibold))
-                    if !p.kind.isEmpty { Text(p.kind).font(.subheadline).foregroundStyle(.secondary) }
+                    Text(p.name).font(.lTitle3.weight(.semibold))
+                    if !p.kind.isEmpty { Text(p.kind).font(.lSubheadline).foregroundStyle(Theme.muted) }
                 }
                 Spacer()
                 Button("Edit", action: onEdit).controlSize(.small)
@@ -96,7 +92,7 @@ private struct PartnerCard: View {
             if !addr.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline) {
-                        Image(systemName: "mappin").foregroundStyle(.secondary)
+                        Image(systemName: "mappin").foregroundStyle(Theme.muted)
                         Text(addr).textSelection(.enabled)
                         CopyButton(text: addr)
                     }
@@ -105,14 +101,14 @@ private struct PartnerCard: View {
                         if let u = URL(string: "https://www.google.com/maps/dir/?api=1&destination=\(enc(addr))") { Link("Google Maps", destination: u) }
                         if let u = URL(string: "https://waze.com/ul?q=\(enc(addr))&navigate=yes") { Link("Waze", destination: u) }
                     }
-                    .buttonStyle(.bordered).controlSize(.small)
+                    .buttonStyle(.web).controlSize(.small)
                 }
             }
 
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
                 if !p.phone.isEmpty {
                     GridRow {
-                        Text("Phone").foregroundStyle(.secondary)
+                        Text("Phone").foregroundStyle(Theme.muted)
                         HStack {
                             if let u = phoneURL { Link(p.phone, destination: u) } else { Text(p.phone) }
                             CopyButton(text: p.phone)
@@ -121,7 +117,7 @@ private struct PartnerCard: View {
                 }
                 if !p.email.isEmpty {
                     GridRow {
-                        Text("Email").foregroundStyle(.secondary)
+                        Text("Email").foregroundStyle(Theme.muted)
                         HStack {
                             if let u = URL(string: "mailto:\(p.email)?subject=\(enc("Toyota Land Cruiser JD-118-V"))") { Link(p.email, destination: u) }
                             CopyButton(text: p.email)
@@ -129,29 +125,29 @@ private struct PartnerCard: View {
                     }
                 }
                 if !p.website.isEmpty, let u = URL(string: p.website.hasPrefix("http") ? p.website : "https://" + p.website) {
-                    GridRow { Text("Website").foregroundStyle(.secondary); Link(u.host() ?? p.website, destination: u) }
+                    GridRow { Text("Website").foregroundStyle(Theme.muted); Link(u.host() ?? p.website, destination: u) }
                 }
                 row("Contact", p.contact)
                 row("Hours", p.hours)
                 if !p.customerNo.isEmpty {
                     GridRow {
-                        Text("Customer no.").foregroundStyle(.secondary)
+                        Text("Customer no.").foregroundStyle(Theme.muted)
                         HStack { Text(p.customerNo).monospaced().textSelection(.enabled); CopyButton(text: p.customerNo) }
                     }
                 }
                 row("Rate", p.rate)
                 row("KvK", p.kvk)
             }
-            .font(.callout)
+            .font(.lCallout)
 
             if !p.specialties.isEmpty {
                 FlowLayout(spacing: 6) {
                     ForEach(p.specialties.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }, id: \.self) {
-                        Pill(text: $0, color: .accentColor)
+                        Pill(text: $0, color: Theme.accent)
                     }
                 }
             }
-            if !p.notes.isEmpty { Text(p.notes).font(.callout).foregroundStyle(.secondary) }
+            if !p.notes.isEmpty { Text(p.notes).font(.lCallout).foregroundStyle(Theme.muted) }
 
             if !visits.isEmpty {
                 DisclosureGroup("Visit history (\(visits.count))") {
@@ -159,11 +155,11 @@ private struct PartnerCard: View {
                         ForEach(visits) { v in
                             HStack(alignment: .firstTextBaseline) {
                                 Text(v.date.dayText).frame(width: 100, alignment: .leading)
-                                Text(v.note).lineLimit(2).foregroundStyle(.secondary)
+                                Text(v.note).lineLimit(2).foregroundStyle(Theme.muted)
                                 Spacer()
                                 Text(v.total.euro0).monospacedDigit()
                             }
-                            .font(.callout)
+                            .font(.lCallout)
                         }
                     }
                     .padding(.top, 6)
@@ -172,13 +168,13 @@ private struct PartnerCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .cardBackground()
     }
 
     @ViewBuilder
     private func row(_ label: String, _ value: String) -> some View {
         if !value.isEmpty {
-            GridRow { Text(label).foregroundStyle(.secondary); Text(value).textSelection(.enabled) }
+            GridRow { Text(label).foregroundStyle(Theme.muted); Text(value).textSelection(.enabled) }
         }
     }
 }

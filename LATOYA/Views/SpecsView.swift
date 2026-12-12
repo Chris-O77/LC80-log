@@ -16,18 +16,17 @@ struct SpecsView: View {
         let pns = lib.knownPN.keys.sorted().flatMap { g in lib.knownPN[g]!.map { PN(group: g, part: $0) } }
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("The numbers you look up at the parts counter or under the truck, a unit converter for a British-market Land Cruiser living in a metric country, and your own glovebox notes.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .specs)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)], spacing: 16) {
                     Card(title: "1HD-FT and driveline", systemImage: "engine.combustion") {
                         Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 5) {
                             ForEach(lib.engineSpec, id: \.label) { r in
-                                GridRow { Text(r.label).foregroundStyle(.secondary); Text(r.value).textSelection(.enabled) }
+                                GridRow { Text(r.label).foregroundStyle(Theme.muted); Text(r.value).textSelection(.enabled) }
                             }
                         }
-                        .font(.callout)
+                        .font(.lCallout)
                         Text("Toyota's published figures for the 1HD-FT. For torque settings and clearances, use the workshop manual for your VIN.")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.lCaption).foregroundStyle(Theme.muted)
                     }
                     Card(title: "Unit converter", systemImage: "arrow.left.arrow.right") {
                         ConverterRow(a: "Miles", b: "Kilometres", toB: { $0 * Garage.kmPerMile }, toA: { $0 / Garage.kmPerMile })
@@ -35,7 +34,7 @@ struct SpecsView: View {
                         ConverterRow(a: "bar", b: "psi", toB: { $0 * 14.5038 }, toA: { $0 / 14.5038 })
                         ConverterRow(a: "Nm", b: "lb·ft", toB: { $0 * 0.737562 }, toA: { $0 / 0.737562 })
                         ConverterRow(a: "pk", b: "kW", toB: { $0 * 0.7355 }, toA: { $0 / 0.7355 })
-                        Text("Type in either box. “1 op X” (km per litre) is 100 divided by L/100 km.").font(.caption).foregroundStyle(.secondary)
+                        Text("Type in either box. “1 op X” (km per litre) is 100 divided by L/100 km.").font(.lCaption).foregroundStyle(Theme.muted)
                     }
                 }
 
@@ -44,39 +43,39 @@ struct SpecsView: View {
                         GridRow {
                             Text("Fluid"); Text("Amount that went in"); Text("When, from your invoices")
                         }
-                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        .font(.lCaption.weight(.semibold)).foregroundStyle(Theme.muted)
                         ForEach(lib.fluids, id: \.name) { f in
-                            GridRow { Text(f.name); Text(f.amount).monospacedDigit(); Text(f.when).foregroundStyle(.secondary) }
+                            GridRow { Text(f.name); Text(f.amount).monospacedDigit(); Text(f.when).foregroundStyle(Theme.muted) }
                         }
                     }
-                    .font(.callout)
+                    .font(.lCallout)
                 }
 
                 Card(title: "Part numbers on file", systemImage: "number") {
                     ForEach(pns) { p in
                         HStack {
-                            Text(p.part.pn).font(.callout.monospaced()).textSelection(.enabled).frame(width: 130, alignment: .leading)
-                            Text(p.part.name).font(.callout)
+                            Text(p.part.pn).font(.lCallout.monospaced()).textSelection(.enabled).frame(width: 130, alignment: .leading)
+                            Text(p.part.name).font(.lCallout)
                             Spacer()
                             CopyButton(text: p.part.pn)
                             Button("Group \(p.group)") { app.openGroup = p.group }.controlSize(.small)
                         }
                     }
-                    Text("Checked against seller fitment for the HDJ80 1HD-FT. Confirm by VIN before ordering.").font(.caption).foregroundStyle(.secondary)
+                    Text("Checked against seller fitment for the HDJ80 1HD-FT. Confirm by VIN before ordering.").font(.lCaption).foregroundStyle(Theme.muted)
                 }
 
                 Card(title: "Glovebox notes", systemImage: "note.text") {
                     Text("Your own reference values: pressures you run, the oil you buy, a phone number for when it matters.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.lCaption).foregroundStyle(Theme.muted)
                     ForEach(glove) { g in
                         HStack {
-                            Text(g.label).foregroundStyle(.secondary).frame(width: 200, alignment: .leading)
+                            Text(g.label).foregroundStyle(Theme.muted).frame(width: 200, alignment: .leading)
                             Text(g.value).textSelection(.enabled)
                             Spacer()
                             CopyButton(text: g.value)
                             Button { ctx.delete(g) } label: { Image(systemName: "xmark") }.buttonStyle(.borderless)
                         }
-                        .font(.callout)
+                        .font(.lCallout)
                     }
                     HStack {
                         TextField("Label", text: $label).textFieldStyle(.roundedBorder).frame(maxWidth: 240)
@@ -125,15 +124,15 @@ private struct ConverterRow: View {
                     let out = numberText(toB(v), digits: 2)
                     if out != right { right = out }
                 }
-            Text(a).frame(width: 70, alignment: .leading).font(.callout)
-            Text("=").foregroundStyle(.secondary)
+            Text(a).frame(width: 70, alignment: .leading).font(.lCallout)
+            Text("=").foregroundStyle(Theme.muted)
             TextField(b, text: $right).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing)
                 .onChange(of: right) { _, new in
                     guard let v = parseNumber(new) else { return }
                     let out = numberText(toA(v), digits: 2)
                     if out != left, parseNumber(left).map({ abs(toB($0) - v) > 0.006 }) ?? true { left = out }
                 }
-            Text(b).frame(width: 80, alignment: .leading).font(.callout)
+            Text(b).frame(width: 80, alignment: .leading).font(.lCallout)
         }
     }
 }
@@ -158,8 +157,7 @@ struct FactsView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Seventy-five years of history behind the truck in your driveway: where the name came from, what made the 80 Series different, and what LATOYA's own badges and codes tell you.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .facts)
 
                 Image("Rear")
                     .resizable()
@@ -170,15 +168,15 @@ struct FactsView: View {
                     .overlay { LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .top, endPoint: .bottom) }
                     .overlay(alignment: .bottomLeading) {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(catLabel(spot.cat).uppercased()).font(.caption.weight(.bold)).foregroundStyle(.white.opacity(0.8))
-                            Text(spot.title).font(.title2.weight(.bold)).foregroundStyle(.white)
+                            Text(catLabel(spot.cat).uppercased()).font(.lCaption.weight(.bold)).foregroundStyle(.white.opacity(0.8))
+                            Text(spot.title).font(.lTitle2.weight(.bold)).foregroundStyle(.white)
                             Text(spot.body).foregroundStyle(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
                             Button("Show me another") {
                                 var n = Int.random(in: 0..<lib.facts.count)
                                 if n == spotIndex { n = (n + 1) % lib.facts.count }
                                 app.spotFact = n
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.webPrimary)
                         }
                         .padding(18)
                     }
@@ -189,10 +187,10 @@ struct FactsView: View {
                         HStack(alignment: .top, spacing: 10) {
                             ForEach(lib.series, id: \.year) { g in
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(g.year).font(.caption.weight(.bold)).foregroundStyle(g.mine ? Color.accentColor : .secondary)
-                                    Text(g.name).font(.subheadline.weight(.semibold))
-                                    Text(g.text).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                                    if g.mine { Pill(text: "LATOYA", color: .accentColor) }
+                                    Text(g.year).font(.lCaption.weight(.bold)).foregroundStyle(g.mine ? Color.accentColor : .secondary)
+                                    Text(g.name).font(.lSubheadline.weight(.semibold))
+                                    Text(g.text).font(.lCaption).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+                                    if g.mine { Pill(text: "LATOYA", color: Theme.accent) }
                                 }
                                 .padding(10)
                                 .frame(width: 190, alignment: .topLeading)
@@ -214,20 +212,20 @@ struct FactsView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12, alignment: .top)], spacing: 12) {
                     ForEach(list, id: \.title) { f in
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(catLabel(f.cat).uppercased()).font(.caption2.weight(.bold)).foregroundStyle(Color.accentColor)
-                            Text(f.title).font(.headline)
-                            Text(f.body).font(.callout).foregroundStyle(.secondary)
+                            Text(catLabel(f.cat).uppercased()).font(.lCaption2.weight(.bold)).foregroundStyle(Color.accentColor)
+                            Text(f.title).font(.lHeadline)
+                            Text(f.body).font(.lCallout).foregroundStyle(Theme.muted)
                         }
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .topLeading)
-                        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .cardBackground()
                     }
                 }
 
                 Card(title: "Test yourself", systemImage: "questionmark.bubble") { quizView }
 
                 Text("Dates and figures follow Toyota's own model history and published engine data. Details differ per market, so treat a fact about “the 80 Series” as the general rule and your VIN as the final word.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             }
             .padding()
         }
@@ -239,13 +237,13 @@ struct FactsView: View {
         let qs = lib.quiz
         if let run = quiz {
             if run.index >= qs.count {
-                Text("\(run.score) / \(qs.count)").font(.largeTitle.weight(.bold))
+                Text("\(run.score) / \(qs.count)").font(.lLargeTitle.weight(.bold))
                 Text(run.score == qs.count ? "Full marks. You could sell these trucks." : run.score >= 4 ? "Solid. You know your Land Cruisers." : "Read a few more cards and try again.")
-                Button("Play again") { quiz = QuizRun() }.buttonStyle(.borderedProminent)
+                Button("Play again") { quiz = QuizRun() }.buttonStyle(.webPrimary)
             } else {
                 let q = qs[run.index]
-                Text("Question \(run.index + 1) of \(qs.count) · score \(run.score)").font(.caption).foregroundStyle(.secondary)
-                Text(q.q).font(.headline)
+                Text("Question \(run.index + 1) of \(qs.count) · score \(run.score)").font(.lCaption).foregroundStyle(Theme.muted)
+                Text(q.q).font(.lHeadline)
                 ForEach(q.answers.indices, id: \.self) { i in
                     Button {
                         guard quiz?.pick == nil else { return }
@@ -260,21 +258,21 @@ struct FactsView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.web)
                     .disabled(run.pick != nil && i != q.correct && run.pick != i)
                 }
                 if let p = run.pick {
-                    Text((p == q.correct ? "Correct. " : "Not quite. ") + q.why).font(.callout)
+                    Text((p == q.correct ? "Correct. " : "Not quite. ") + q.why).font(.lCallout)
                     Button(run.index + 1 < qs.count ? "Next question" : "See your score") {
                         quiz?.index += 1
                         quiz?.pick = nil
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.webPrimary)
                 }
             }
         } else {
-            Text("Six questions, all answered somewhere on this page.").foregroundStyle(.secondary)
-            Button("Start the quiz") { quiz = QuizRun() }.buttonStyle(.borderedProminent)
+            Text("Six questions, all answered somewhere on this page.").foregroundStyle(Theme.muted)
+            Button("Start the quiz") { quiz = QuizRun() }.buttonStyle(.webPrimary)
         }
     }
 }

@@ -80,8 +80,17 @@ struct WishListView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Parts you picked from the catalog or the spares list. “Find & buy” shows the best researched offers with an estimated landed cost in the Netherlands, plus direct searches by part number and by Land Cruiser 80 / J80 / HDJ80 name.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .wishlist) {
+                    HStack(spacing: 8) {
+                        Button("Export CSV", systemImage: "tablecells") {
+                            csv = JSONFile(data: Data(csvText().utf8))
+                            exporting = true
+                        }
+                        .buttonStyle(.web)
+                        .disabled(wish.isEmpty)
+                        Button("Add a part", systemImage: "plus") { adding = true }.buttonStyle(.webPrimary)
+                    }
+                }
                 HStack(spacing: 12) {
                     Card { Stat(label: "Open items", value: "\(open.count)", detail: "\(open.filter { $0.status == "research" }.count) waiting for research") }
                     Card { Stat(label: "Cheapest researched", value: est > 0 ? est.euro0 : "—", detail: "parts only, before transport") }
@@ -93,27 +102,15 @@ struct WishListView: View {
                 }
                 ForEach(open) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }) }
                 if !done.isEmpty {
-                    Text("Fitted").font(.title3.weight(.semibold)).padding(.top, 8)
+                    Text("Fitted").font(.lTitle3.weight(.semibold)).padding(.top, 8)
                     ForEach(done) { w in WishCard(item: w, research: research(w), custom: custom.first { $0.uid == w.customId }) }
                 }
                 Text("Rates used: 1 USD ≈ €0.86, 1 GBP ≈ €1.14, 1 AUD ≈ €0.56, 1 CAD ≈ €0.62. Shipments from outside the EU pay 21% Dutch VAT on goods plus transport, and the carrier adds about €15 handling. “Research now” runs on the LATOYA Garage web page; its results arrive here through a backup import.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             }
             .padding()
         }
         .navigationTitle("Wish list")
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Add a part", systemImage: "plus.circle") { adding = true }
-            }
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Export CSV", systemImage: "tablecells") {
-                    csv = JSONFile(data: Data(csvText().utf8))
-                    exporting = true
-                }
-                .disabled(wish.isEmpty)
-            }
-        }
         .sheet(isPresented: $adding) { AddWishSheet() }
         .fileExporter(isPresented: $exporting, document: csv, contentType: .commaSeparatedText,
                       defaultFilename: "LATOYA wish list \(Day.string(.now)).csv") { _ in }
@@ -154,7 +151,7 @@ private struct WishCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.name).font(.headline)
+                    Text(item.name).font(.lHeadline)
                     HStack(spacing: 6) {
                         if let g = Library.shared.group(item.group) {
                             Button(g.label) { app.openGroup = g.code }.buttonStyle(.borderless)
@@ -165,7 +162,7 @@ private struct WishCard: View {
                         }
                         if !item.partNumber.isEmpty { Text("· " + item.partNumber).monospaced() }
                     }
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
                 }
                 Spacer()
                 Picker("Status", selection: $item.status) {
@@ -197,11 +194,11 @@ private struct WishCard: View {
 
             HStack {
                 Button(showOffers ? "Hide offers" : "Find & buy") { showOffers.toggle() }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.webPrimary)
                 if let n = research?.options?.count, n > 0 {
-                    Pill(text: "\(n) offer\(n == 1 ? "" : "s") researched" + (Day.parse(research?.updated).map { " " + $0.dayText } ?? ""), color: .green)
+                    Pill(text: "\(n) offer\(n == 1 ? "" : "s") researched" + (Day.parse(research?.updated).map { " " + $0.dayText } ?? ""), color: Theme.ok)
                 } else if item.status == "research" {
-                    Pill(text: "Waiting for research", color: .orange)
+                    Pill(text: "Waiting for research", color: Theme.warn)
                 }
                 Spacer()
                 Button("Remove", role: .destructive) { ctx.delete(item) }.controlSize(.small)
@@ -210,7 +207,7 @@ private struct WishCard: View {
             if showOffers { offers }
         }
         .padding(14)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .cardBackground()
     }
 
     @ViewBuilder
@@ -222,24 +219,24 @@ private struct WishCard: View {
                         ForEach(Array(opts.prefix(3).indices), id: \.self) { i in offerCard(opts[i], rank: i + 1) }
                     }
                 }
-                if let s = research?.summary, !s.isEmpty { Text(s).font(.caption).foregroundStyle(.secondary) }
+                if let s = research?.summary, !s.isEmpty { Text(s).font(.lCaption).foregroundStyle(Theme.muted) }
             } else {
-                Text("No researched offers yet. The links below search the main shops.").font(.callout).foregroundStyle(.secondary)
+                Text("No researched offers yet. The links below search the main shops.").font(.lCallout).foregroundStyle(Theme.muted)
             }
 
-            Text("SEARCH TERMS").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            Text("SEARCH TERMS").font(.lCaption2.weight(.semibold)).foregroundStyle(Theme.muted)
             FlowLayout(spacing: 6) {
                 ForEach(item.terms, id: \.self) { t in
                     HStack(spacing: 4) {
-                        Text(withYear(t)).font(.caption.monospaced())
+                        Text(withYear(t)).font(Theme.mono(12))
                         Button { item.terms = item.terms.filter { $0 != t } } label: { Image(systemName: "xmark") }
-                            .buttonStyle(.plain).font(.caption2)
+                            .buttonStyle(.plain).font(.lCaption2)
                     }
                     .padding(.horizontal, 8).padding(.vertical, 4)
                     .background(Color.accentColor.opacity(0.12), in: Capsule())
                 }
                 ForEach(autoTerms, id: \.self) { t in
-                    Text(t).font(.caption.monospaced()).foregroundStyle(.secondary)
+                    Text(t).font(Theme.mono(12)).foregroundStyle(Theme.muted)
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(Color.secondary.opacity(0.1), in: Capsule())
                 }
@@ -257,7 +254,7 @@ private struct WishCard: View {
                     ForEach(c.linkList.indices, id: \.self) { i in
                         let l = c.linkList[i]
                         Link((l.label.isEmpty ? l.url.host() ?? "Link" : l.label) + " ↗", destination: l.url)
-                            .buttonStyle(.borderedProminent).controlSize(.small)
+                            .buttonStyle(.webPrimary).controlSize(.small)
                     }
                 }
             }
@@ -265,7 +262,7 @@ private struct WishCard: View {
                 FlowLayout(spacing: 6) {
                     ForEach(item.terms, id: \.self) { t in
                         if let u = URL(string: "https://www.google.com/search?tbm=shop&q=" + (withYear(t).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? t)) {
-                            Link(withYear(t) + " ↗", destination: u).buttonStyle(.bordered).controlSize(.small)
+                            Link(withYear(t) + " ↗", destination: u).buttonStyle(.web).controlSize(.small)
                         }
                     }
                 }
@@ -273,11 +270,11 @@ private struct WishCard: View {
             let links = Library.shared.shopLinks(name: item.name, pn: item.partNumber)
             ForEach(["Specialists", "eBay", "Other"], id: \.self) { group in
                 HStack(alignment: .firstTextBaseline) {
-                    Text(group.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).frame(width: 80, alignment: .leading)
+                    Text(group.uppercased()).font(.lCaption2.weight(.semibold)).foregroundStyle(Theme.muted).frame(width: 80, alignment: .leading)
                     FlowLayout(spacing: 6) {
                         let mine = links.filter { $0.group == group }
                         ForEach(mine.indices, id: \.self) { i in
-                            Link(mine[i].name + " ↗", destination: mine[i].url).buttonStyle(.bordered).controlSize(.small)
+                            Link(mine[i].name + " ↗", destination: mine[i].url).buttonStyle(.web).controlSize(.small)
                         }
                     }
                 }
@@ -289,14 +286,14 @@ private struct WishCard: View {
         let g = o.gradeLabel
         let miss = (item.quality == "Original only" || item.quality == "OEM only") && !o.isOriginal
         return VStack(alignment: .leading, spacing: 6) {
-            HStack { Text("#\(rank)").font(.caption.weight(.bold)).foregroundStyle(.secondary); Pill(text: g.0, color: g.1) }
-            Text(o.seller ?? "").font(.subheadline.weight(.semibold))
-            Text(o.country ?? "").font(.caption).foregroundStyle(.secondary)
+            HStack { Text("#\(rank)").font(.lCaption.weight(.bold)).foregroundStyle(Theme.muted); Pill(text: g.0, color: g.1) }
+            Text(o.seller ?? "").font(.lSubheadline.weight(.semibold))
+            Text(o.country ?? "").font(.lCaption).foregroundStyle(Theme.muted)
             if let p = o.price {
-                Text("\(o.cur ?? "EUR") \(numberText(p, digits: 2))").font(.title3.weight(.bold)).monospacedDigit()
-                if (o.cur ?? "EUR") != "EUR", let e = o.euro { Text("≈ \(e.euro)").font(.caption).foregroundStyle(.secondary) }
+                Text("\(o.cur ?? "EUR") \(numberText(p, digits: 2))").font(.lTitle3.weight(.bold)).monospacedDigit()
+                if (o.cur ?? "EUR") != "EUR", let e = o.euro { Text("≈ \(e.euro)").font(.lCaption).foregroundStyle(Theme.muted) }
             } else {
-                Text("Price on site").font(.title3.weight(.bold))
+                Text("Price on site").font(.lTitle3.weight(.bold))
             }
             Group {
                 if let k = o.kind { Text("Type: ").bold() + Text(k) }
@@ -305,19 +302,19 @@ private struct WishCard: View {
                 if let s = o.ship { Text("Transport: ").bold() + Text(s) }
                 if let n = o.notes { Text("Note: ").bold() + Text(n) }
             }
-            .font(.caption)
+            .font(.lCaption)
             if let l = o.landed {
                 HStack { Text("Est. landed in NL"); Spacer(); Text(l.euro).bold().monospacedDigit() }
-                    .font(.caption)
+                    .font(.lCaption)
                     .padding(6)
                     .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 6))
                 Text(o.eu == true ? "incl. est. transport" : "incl. est. transport, 21% import VAT and ~€15 customs handling")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(.lCaption2).foregroundStyle(Theme.muted)
             }
             if let s = o.url, let u = URL(string: s) {
-                Link("View listing ↗", destination: u).buttonStyle(.bordered).controlSize(.small)
+                Link("View listing ↗", destination: u).buttonStyle(.web).controlSize(.small)
             }
-            if let f = Day.parse(o.found) { Text("Found \(f.dayText)").font(.caption2).foregroundStyle(.secondary) }
+            if let f = Day.parse(o.found) { Text("Found \(f.dayText)").font(.lCaption2).foregroundStyle(Theme.muted) }
         }
         .padding(10)
         .frame(width: 260, alignment: .topLeading)

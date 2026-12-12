@@ -35,10 +35,7 @@ struct PowerView: View {
         let base = setups.first!
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(alignment: .bottom) {
-                    Text("What an upgrade turbo, and an intercooler on top of it, does to power, torque and fuel use. Peak figures come from your research note; the curves between them are drawn to match those peaks.")
-                        .foregroundStyle(.secondary)
-                    Spacer(minLength: 20)
+                PageHeader(page: .power) {
                     Picker("LATOYA runs", selection: $mine) {
                         ForEach(setups) { Text($0.name).tag($0.key) }
                     }
@@ -68,13 +65,13 @@ struct PowerView: View {
                     }
                     chart
                     Text("Solid line torque, dashed line power (pk, ×2 to share the scale). Move over the chart to read the values at any engine speed. Upgrades shift peak torque lower: about 2,000 rpm with the turbo and 1,800 rpm with the intercooler, which is where the truck feels stronger when climbing or pulling.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.lCaption).foregroundStyle(Theme.muted)
                 }
 
                 Card(title: "Side by side", systemImage: "tablecells") {
                     table
                     Text("The HDJ80 main tank holds about 95 L; add a sub-tank or jerrycans for the Africa trip.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.lCaption).foregroundStyle(Theme.muted)
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)], spacing: 16) {
@@ -90,8 +87,8 @@ struct PowerView: View {
                                 Image(systemName: c.ok ? "checkmark.circle.fill" : "questionmark.circle")
                                     .foregroundStyle(c.ok ? .green : .orange)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(c.title).font(.subheadline.weight(.medium))
-                                    Text(c.detail).font(.caption).foregroundStyle(.secondary)
+                                    Text(c.title).font(.lSubheadline.weight(.medium))
+                                    Text(c.detail).font(.lCaption).foregroundStyle(Theme.muted)
                                 }
                             }
                         }
@@ -99,7 +96,7 @@ struct PowerView: View {
                 }
 
                 Text("Source: your research note “LATOYA turbo en intercooler” (an AI search summary citing HD Automotive, Performance Diesel Intercoolers and GO Eco Chiptuning). Treat the upgrade figures as estimates for a healthy engine with a dyno-set pump; the real result depends on the turbo (16G/18G or hybrid) and the tune. Toyota's own spec gives standard peak torque at 2,500 rpm rather than 2,200. Top speed is limited by drag and gearing, so it barely rises. The curves are drawn to fit the peak figures and are not dyno measurements.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             }
             .padding()
         }
@@ -113,22 +110,22 @@ struct PowerView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Circle().fill(s.color).frame(width: 10, height: 10)
-                Text(s.name).font(.headline)
+                Text(s.name).font(.lHeadline)
                 Spacer()
                 if s.key == mine { Pill(text: "LATOYA", color: s.color) }
             }
-            Text(PowerSetup.range(s.pk, "pk")).font(.title2.weight(.bold)).monospacedDigit()
-            Text(PowerSetup.range(s.nm, "Nm")).font(.title3.weight(.semibold)).monospacedDigit()
+            Text(PowerSetup.range(s.pk, "pk")).font(.lTitle2.weight(.bold)).monospacedDigit()
+            Text(PowerSetup.range(s.nm, "Nm")).font(.lTitle3.weight(.semibold)).monospacedDigit()
             if s.key != base.key {
                 Text("+\(pct(s.pk, base.pk))% power · +\(pct(s.nm, base.nm))% torque vs standard")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             } else {
-                Text("Factory 1HD-FT").font(.caption).foregroundStyle(.secondary)
+                Text("Factory 1HD-FT").font(.lCaption).foregroundStyle(Theme.muted)
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .cardBackground()
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(s.key == mine ? s.color : .clear, lineWidth: 2))
         .onTapGesture { mine = s.key }
     }
@@ -155,10 +152,10 @@ struct PowerView: View {
                     .foregroundStyle(.secondary.opacity(0.5))
                     .annotation(position: .top, alignment: .leading, overflowResolution: .init(x: .fit, y: .disabled)) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("\(Int(r).formatted()) rpm").font(.caption.weight(.bold))
+                            Text("\(Int(r).formatted()) rpm").font(.lCaption.weight(.bold))
                             ForEach(shown) { s in
                                 Text("\(s.short): \(Int(tq(s.torque(at: r)).rounded())) \(metricTorque ? "Nm" : "lb·ft") · \(Int(s.power(at: r).rounded())) pk")
-                                    .font(.caption2).foregroundStyle(s.color)
+                                    .font(.lCaption2).foregroundStyle(s.color)
                             }
                         }
                         .padding(6)
@@ -178,7 +175,7 @@ struct PowerView: View {
         Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 8) {
             GridRow {
                 Text("")
-                ForEach(setups) { Text($0.short).font(.subheadline.weight(.semibold)).foregroundStyle($0.color) }
+                ForEach(setups) { Text($0.short).font(.lSubheadline.weight(.semibold)).foregroundStyle($0.color) }
             }
             Divider()
             tableRow("Power") { s in "\(PowerSetup.range(s.pk, "pk")) · \(Int((s.pk[0] * 0.7355).rounded()))\(s.pk[0] != s.pk[1] ? "–\(Int((s.pk[1] * 0.7355).rounded()))" : "") kW" }
@@ -192,24 +189,24 @@ struct PowerView: View {
             tableRow("Diesel for \(Int(trip).formatted()) km") { "\(Int(trip * $0.l100n / 100)) L · \(Int(trip * $0.l100h / 100)) L loaded" }
             Divider()
             GridRow {
-                Text("Tank (L)").foregroundStyle(.secondary)
+                Text("Tank (L)").foregroundStyle(Theme.muted)
                 TextField("95", value: $tank, format: .number).textFieldStyle(.roundedBorder).frame(width: 90)
-                Text("Trip (km)").foregroundStyle(.secondary)
+                Text("Trip (km)").foregroundStyle(Theme.muted)
                 TextField("1000", value: $trip, format: .number).textFieldStyle(.roundedBorder).frame(width: 90)
             }
         }
-        .font(.callout)
+        .font(.lCallout)
     }
 
     private func tableRow(_ label: String, _ value: @escaping (PowerSetup) -> String) -> some View {
         GridRow {
-            Text(label).foregroundStyle(.secondary)
+            Text(label).foregroundStyle(Theme.muted)
             ForEach(setups) { s in Text(value(s)).monospacedDigit() }
         }
     }
 
     private func bullet(_ head: String, _ text: String) -> some View {
-        (Text(head).bold() + Text(" " + text)).font(.callout)
+        (Text(head).bold() + Text(" " + text)).font(.lCallout)
     }
 
     private struct Ready { let ok: Bool; let title: String; let detail: String }

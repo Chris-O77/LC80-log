@@ -15,8 +15,7 @@ struct TiresView: View {
     @State private var toast: String?
 
     private static let palette: [Color] = [
-        Color(red: 0.42, green: 0.47, blue: 0.52), Color(red: 0.72, green: 0.40, blue: 0.10),
-        Color(red: 0.12, green: 0.44, blue: 0.55), Color(red: 0.45, green: 0.30, blue: 0.60),
+        Theme.cStd, Theme.cTb, Theme.cIc, Theme.c4,
     ]
 
     private var current: CurrentTyres { Blob.read("tires", as: CurrentTyres.self, from: blobs) ?? CurrentTyres() }
@@ -51,8 +50,7 @@ struct TiresView: View {
         let maxD = cs.map(\.geo.diameter).max() ?? 1
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("What another tire size does to LATOYA: road speed, revs on the motorway, pulling force at the wheels, crawl speed off-road and the speedometer. Everything is compared with the tires on the truck now.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .tires)
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)], spacing: 16) {
                     if let now = cs.first { currentCard(now, maxD: maxD) }
@@ -65,9 +63,9 @@ struct TiresView: View {
                             let c = cs[i]
                             VStack(spacing: 6) {
                                 TyreSide(calc: c, color: color(i), maxD: maxD)
-                                Text(c.geo.size).font(.callout.weight(.semibold))
+                                Text(c.geo.size).font(.lCallout.weight(.semibold))
                                 Text("\(numberText(c.geo.inches, digits: 1))″ · " + (i == 0 ? "now" : signed(c.pct, "%", 1)))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.lCaption).foregroundStyle(Theme.muted)
                             }
                         }
                     }
@@ -113,17 +111,17 @@ struct TiresView: View {
             HStack(alignment: .top, spacing: 16) {
                 TyreSide(calc: c, color: color(0), maxD: maxD, height: 120)
                 Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 4) {
-                    GridRow { Text("Size").foregroundStyle(.secondary); Text(c.geo.size).bold() }
-                    GridRow { Text("Tire").foregroundStyle(.secondary); Text(cur.brand.isEmpty ? "—" : cur.brand) }
-                    GridRow { Text("Diameter").foregroundStyle(.secondary); Text("\(Int(c.geo.diameter.rounded())) mm · \(numberText(c.geo.inches, digits: 1))″") }
-                    GridRow { Text("Width").foregroundStyle(.secondary); Text("\(Int(c.geo.width)) mm · sidewall \(Int(c.geo.sidewall.rounded())) mm") }
-                    if let d = Day.parse(cur.fitted) { GridRow { Text("Fitted").foregroundStyle(.secondary); Text(d.dayText) } }
-                    if !cur.note.isEmpty { GridRow { Text("Note").foregroundStyle(.secondary); Text(cur.note).foregroundStyle(.secondary) } }
+                    GridRow { Text("Size").foregroundStyle(Theme.muted); Text(c.geo.size).bold() }
+                    GridRow { Text("Tire").foregroundStyle(Theme.muted); Text(cur.brand.isEmpty ? "—" : cur.brand) }
+                    GridRow { Text("Diameter").foregroundStyle(Theme.muted); Text("\(Int(c.geo.diameter.rounded())) mm · \(numberText(c.geo.inches, digits: 1))″") }
+                    GridRow { Text("Width").foregroundStyle(Theme.muted); Text("\(Int(c.geo.width)) mm · sidewall \(Int(c.geo.sidewall.rounded())) mm") }
+                    if let d = Day.parse(cur.fitted) { GridRow { Text("Fitted").foregroundStyle(Theme.muted); Text(d.dayText) } }
+                    if !cur.note.isEmpty { GridRow { Text("Note").foregroundStyle(Theme.muted); Text(cur.note).foregroundStyle(Theme.muted) } }
                 }
-                .font(.callout)
+                .font(.lCallout)
             }
             HStack {
-                Text("Factory size for the HDJ80 VX: 275/70 R16 on 16-inch rims.").font(.caption).foregroundStyle(.secondary)
+                Text("Factory size for the HDJ80 VX: 275/70 R16 on 16-inch rims.").font(.lCaption).foregroundStyle(Theme.muted)
                 Spacer()
                 Button("Edit") { editingCurrent = true }
             }
@@ -134,19 +132,19 @@ struct TiresView: View {
         let cur = current.size
         let sel = selected
         return Card(title: "Compare with", systemImage: "square.stack.3d.up") {
-            Text("Pick up to three sizes. They're drawn to scale next to your current tire.").font(.caption).foregroundStyle(.secondary)
+            Text("Pick up to three sizes. They're drawn to scale next to your current tire.").font(.lCaption).foregroundStyle(Theme.muted)
             ForEach(presets.filter { $0.size != cur }, id: \.size) { t in
                 let on = sel.contains(t.size)
                 Toggle(isOn: Binding(get: { on }, set: { setSelected(t.size, $0) })) {
                     HStack {
                         Text(t.size).monospaced()
-                        if let g = TyreGeometry(t.size) { Text("\(numberText(g.inches, digits: 1))″").foregroundStyle(.secondary) }
-                        Text("· " + t.note).foregroundStyle(.secondary)
+                        if let g = TyreGeometry(t.size) { Text("\(numberText(g.inches, digits: 1))″").foregroundStyle(Theme.muted) }
+                        Text("· " + t.note).foregroundStyle(Theme.muted)
                         if custom.contains(t.size) {
                             Button { removeCustom(t.size) } label: { Image(systemName: "xmark.circle") }.buttonStyle(.borderless)
                         }
                     }
-                    .font(.callout)
+                    .font(.lCallout)
                 }
                 #if os(macOS)
                 .toggleStyle(.checkbox)
@@ -164,17 +162,17 @@ struct TiresView: View {
         let dt = drivetrain
         func field(_ label: String, _ value: Double, _ set: @escaping (inout Drivetrain, Double) -> Void) -> some View {
             HStack {
-                Text(label).foregroundStyle(.secondary)
+                Text(label).foregroundStyle(Theme.muted)
                 Spacer()
                 TextField(label, value: Binding(get: { value }, set: { v in var d = drivetrain; set(&d, v); saveDrivetrain(d) }),
                           format: .number.precision(.fractionLength(0...3)))
                     .textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 90)
             }
-            .font(.callout)
+            .font(.lCallout)
         }
         return Card(title: "Drivetrain used for the sums", systemImage: "gearshape.2") {
             Text("Defaults for the HDJ80 with the H151F 5-speed. Check them in your handbook or ask 4x4 Centrum Ermelo; change any value and every chart updates.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.lCaption).foregroundStyle(Theme.muted)
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 6) {
                 ForEach(dt.gears.indices, id: \.self) { i in
                     field("Gear \(i + 1)", dt.gears[i]) { d, v in d.gears[i] = v }
@@ -217,7 +215,7 @@ struct TiresView: View {
             .chartXAxisLabel("engine speed in 5th gear (rpm)")
             .chartYAxisLabel("km/h")
             .frame(height: 240)
-            Text("Dots mark 100 km/h. Taller tires give a lower rpm at the same speed.").font(.caption).foregroundStyle(.secondary)
+            Text("Dots mark 100 km/h. Taller tires give a lower rpm at the same speed.").font(.lCaption).foregroundStyle(Theme.muted)
         }
     }
 
@@ -239,7 +237,7 @@ struct TiresView: View {
             .chartXAxisLabel("road speed (km/h), high range, best gear")
             .chartYAxisLabel("kN")
             .frame(height: 240)
-            Text("With the \(Library.shared.power.first { $0.key == mine }?.name ?? "chosen") engine from the Power page.").font(.caption).foregroundStyle(.secondary)
+            Text("With the \(Library.shared.power.first { $0.key == mine }?.name ?? "chosen") engine from the Power page.").font(.lCaption).foregroundStyle(Theme.muted)
         }
     }
 
@@ -248,7 +246,7 @@ struct TiresView: View {
         Chart(cs) { c in
             BarMark(xStart: .value("from", domain.lowerBound), xEnd: .value("value", c[keyPath: value]), y: .value("Size", c.geo.size))
                 .foregroundStyle(by: .value("Size", c.geo.size))
-                .annotation(position: .trailing) { Text(text(c[keyPath: value])).font(.caption2).foregroundStyle(.secondary) }
+                .annotation(position: .trailing) { Text(text(c[keyPath: value])).font(.lCaption2).foregroundStyle(Theme.muted) }
         }
         .chartForegroundStyleScale(domain: cs.map(\.geo.size), range: cs.indices.map(color))
         .chartXScale(domain: domain)
@@ -261,7 +259,7 @@ struct TiresView: View {
             GridRow {
                 Text("")
                 ForEach(cs.indices, id: \.self) { i in
-                    Text(cs[i].geo.size + (i == 0 ? " (now)" : "")).font(.subheadline.weight(.semibold)).foregroundStyle(color(i))
+                    Text(cs[i].geo.size + (i == 0 ? " (now)" : "")).font(.lSubheadline.weight(.semibold)).foregroundStyle(color(i))
                 }
             }
             Divider()
@@ -278,16 +276,16 @@ struct TiresView: View {
             tRow(cs, "Max. pull, low range") { c, _ in "\(numberText(c.maxPull / 1000, digits: 1)) kN" }
             tRow(cs, "Revs per km") { c, _ in "\(Int(c.revsPerKm.rounded()))" }
             GridRow {
-                Text("Fitment").foregroundStyle(.secondary)
+                Text("Fitment").foregroundStyle(Theme.muted)
                 ForEach(cs) { c in Text(c.fitment.text).foregroundStyle(c.fitment.color) }
             }
         }
-        .font(.callout)
+        .font(.lCallout)
     }
 
     private func tRow(_ cs: [TyreCalc], _ label: String, _ f: @escaping (TyreCalc, Int) -> String) -> some View {
         GridRow {
-            Text(label).foregroundStyle(.secondary)
+            Text(label).foregroundStyle(Theme.muted)
             ForEach(cs.indices, id: \.self) { i in Text(f(cs[i], i)).monospacedDigit() }
         }
     }
@@ -298,7 +296,7 @@ struct TiresView: View {
     }
 
     private func note(_ head: String, _ text: String) -> some View {
-        (Text(head).bold() + Text(" " + text)).font(.callout)
+        (Text(head).bold() + Text(" " + text)).font(.lCallout)
     }
 
     // MARK: actions

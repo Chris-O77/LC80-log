@@ -115,7 +115,45 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var app = app
-        NavigationSplitView {
+        shell
+            .sheet(item: $app.quick) { q in
+                switch q {
+                case .work: EntryForm(entry: nil)
+                case .fuel: FuelForm(entry: nil)
+                case .snag: SnagForm(snag: nil)
+                case .odometer: OdometerSheet()
+                }
+            }
+            .sheet(isPresented: $app.showSearch) { SearchView() }
+            .sheet(item: Binding(get: { app.openGroup.map(GroupRef.init) }, set: { app.openGroup = $0?.code })) { g in
+                GroupSheet(code: g.code)
+            }
+    }
+
+    #if os(macOS)
+    /// The web page's layout: dark sidebar on the left, a top bar, pages on a grey canvas.
+    private var shell: some View {
+        HStack(spacing: 0) {
+            Sidebar(badge: badge)
+                .frame(width: 252)
+            VStack(spacing: 0) {
+                TopBar()
+                NavigationStack {
+                    page(app.page ?? .dashboard)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Theme.bg)
+                }
+                .id(app.page)
+            }
+            .background(Theme.bg.ignoresSafeArea())
+        }
+        .scrollContentBackground(.hidden)
+        .frame(minWidth: 980, minHeight: 620)
+    }
+    #else
+    private var shell: some View {
+        @Bindable var app = app
+        return NavigationSplitView {
             List(selection: $app.page) {
                 Section {
                     EmptyView()
@@ -123,8 +161,8 @@ struct RootView: View {
                     HStack(spacing: 10) {
                         PlateView()
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("LATOYA").font(.headline).foregroundStyle(.primary)
-                            Text("HDJ80R VX · 1HD-FT").font(.caption).foregroundStyle(.secondary)
+                            Text("LATOYA").font(Theme.display(20, .bold)).tracking(2).foregroundStyle(Theme.ink)
+                            Text("HDJ80R VX · 1HD-FT").font(.lCaption).foregroundStyle(Theme.muted)
                         }
                     }
                     .textCase(nil)
@@ -144,17 +182,15 @@ struct RootView: View {
                 }
             }
             .navigationTitle("LATOYA")
-            #if os(macOS)
-            .navigationSplitViewColumnWidth(min: 210, ideal: 240)
-            #endif
         } detail: {
             NavigationStack {
                 page(app.page ?? .dashboard)
+                    .scrollContentBackground(.hidden)
+                    .background(Theme.bg)
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) { OdometerButton() }
                         ToolbarItem(placement: .primaryAction) {
                             Button { app.showSearch = true } label: { Label("Search", systemImage: "magnifyingglass") }
-                                .help("Search parts, work and pages (⌘K)")
                         }
                         ToolbarItem(placement: .primaryAction) {
                             Menu {
@@ -164,24 +200,12 @@ struct RootView: View {
                             } label: {
                                 Label("Add", systemImage: "plus")
                             }
-                            .help("Log work, a fill-up, a snag or the odometer")
                         }
                     }
             }
         }
-        .sheet(item: $app.quick) { q in
-            switch q {
-            case .work: EntryForm(entry: nil)
-            case .fuel: FuelForm(entry: nil)
-            case .snag: SnagForm(snag: nil)
-            case .odometer: OdometerSheet()
-            }
-        }
-        .sheet(isPresented: $app.showSearch) { SearchView() }
-        .sheet(item: Binding(get: { app.openGroup.map(GroupRef.init) }, set: { app.openGroup = $0?.code })) { g in
-            GroupSheet(code: g.code)
-        }
     }
+    #endif
 
     @ViewBuilder
     private func page(_ p: Page) -> some View {
@@ -217,24 +241,28 @@ struct RootView: View {
 
 struct GroupRef: Identifiable { let code: String; var id: String { code } }
 
-/// Yellow Dutch number plate.
+/// Yellow Dutch number plate, as in the web page's sidebar.
 struct PlateView: View {
     var body: some View {
         HStack(spacing: 0) {
-            Text("NL")
-                .font(.system(size: 8, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 14)
-                .frame(maxHeight: .infinity)
-                .background(Color(red: 0.12, green: 0.24, blue: 0.6))
+            VStack(spacing: 1) {
+                Spacer(minLength: 0)
+                Text("NL").font(.system(size: 7, weight: .bold)).foregroundStyle(.white)
+            }
+            .padding(.bottom, 3)
+            .frame(width: 13)
+            .frame(maxHeight: .infinity)
+            .background(Theme.eu)
             Text("JD-118-V")
-                .font(.system(size: 13, weight: .heavy, design: .monospaced))
-                .foregroundStyle(.black)
-                .padding(.horizontal, 6)
+                .font(Theme.display(16, .bold))
+                .tracking(0.4)
+                .foregroundStyle(Color(hex: 0x111111))
+                .padding(.horizontal, 7)
         }
-        .frame(height: 24)
-        .background(Color(red: 0.95, green: 0.76, blue: 0))
+        .frame(height: 26)
+        .background(Theme.plate)
         .clipShape(RoundedRectangle(cornerRadius: 4))
+        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color.black.opacity(0.5), lineWidth: 1))
     }
 }
 
@@ -298,3 +326,198 @@ struct LATOYACommands: Commands {
         }
     }
 }
+
+#if os(macOS)
+// MARK: - Mac sidebar and top bar (the web page's layout)
+
+private struct Sidebar: View {
+    @Environment(AppState.self) private var app
+    let badge: (Page) -> Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 11) {
+                PlateView()
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("LATOYA")
+                        .font(Theme.display(21, .bold))
+                        .tracking(2.1)
+                        .foregroundStyle(Theme.sideInk)
+                    Text("HDJ80R VX · 1HD-FT")
+                        .font(Theme.sans(11))
+                        .foregroundStyle(Theme.sideMuted)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 8)
+            .padding(.bottom, 14)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(Page.groups) { group in
+                        Text(group.name.uppercased())
+                            .font(Theme.sans(10.5, .semibold))
+                            .tracking(1.6)
+                            .foregroundStyle(Theme.sideMuted)
+                            .padding(.horizontal, 22)
+                            .padding(.top, 16)
+                            .padding(.bottom, 5)
+                        ForEach(group.pages) { p in link(p) }
+                    }
+                }
+                .padding(.bottom, 12)
+            }
+            .scrollIndicators(.never)
+
+            Rectangle().fill(Theme.sideLine).frame(height: 1).padding(.horizontal, 14)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 7) {
+                    Circle().fill(Sync.iCloudEnabled ? Theme.ok : Theme.plate).frame(width: 7, height: 7)
+                    Text(Sync.iCloudEnabled ? "Synced with iCloud" : "Saved on this Mac only")
+                        .font(Theme.sans(12))
+                        .foregroundStyle(Theme.sideMuted)
+                }
+                Button { app.go(.data) } label: {
+                    Text("Back up all data")
+                        .font(Theme.sans(13, .semibold))
+                        .foregroundStyle(Theme.sideInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 8)
+                        .background(app.page == .data ? Theme.sideHi : Color.clear, in: RoundedRectangle(cornerRadius: 7))
+                        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(Theme.sideLine))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 14)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(Theme.side.ignoresSafeArea())
+    }
+
+    private func link(_ p: Page) -> some View {
+        let on = (app.page ?? .dashboard) == p
+        let n = badge(p)
+        return Button { app.go(p) } label: {
+            HStack(spacing: 11) {
+                Image(systemName: p.icon)
+                    .font(.system(size: 13, weight: .medium))
+                    .frame(width: 18)
+                    .foregroundStyle(on ? Theme.plate : Theme.sideMuted)
+                Text(p.title)
+                    .font(Theme.sans(14, on ? .semibold : .medium))
+                    .foregroundStyle(on ? Color.white : Theme.sideInk)
+                Spacer(minLength: 4)
+                if n > 0 {
+                    Text("\(n)")
+                        .font(Theme.mono(11))
+                        .foregroundStyle(Color(hex: 0x111111))
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1)
+                        .background(Theme.plate, in: RoundedRectangle(cornerRadius: 4))
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(on ? Theme.sideHi : Color.clear, in: RoundedRectangle(cornerRadius: 7))
+            .overlay(alignment: .leading) {
+                if on {
+                    UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 2, topTrailingRadius: 2)
+                        .fill(Theme.plate)
+                        .frame(width: 4)
+                        .offset(x: -12)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 12)
+    }
+}
+
+private struct TopBar: View {
+    @Environment(AppState.self) private var app
+    @Query private var entries: [ServiceEntry]
+    @Query private var readings: [OdometerReading]
+    @Query private var fuel: [FuelEntry]
+
+    var body: some View {
+        let p = app.page ?? .dashboard
+        let odo = Garage(entries: entries, readings: readings, fuel: fuel).odometer.miles
+        HStack(spacing: 18) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text((p == .data ? "Settings" : p.groupName).uppercased())
+                    .font(Theme.sans(10.5, .semibold))
+                    .tracking(1.4)
+                    .foregroundStyle(Theme.muted)
+                Text(p.title.uppercased())
+                    .font(Theme.display(20, .bold))
+                    .tracking(0.6)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+            }
+            .frame(minWidth: 130, alignment: .leading)
+
+            Button { app.showSearch = true } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
+                    Text("Search parts, work, pages…").font(Theme.sans(14)).foregroundStyle(Theme.muted)
+                    Spacer(minLength: 8)
+                    Text("⌘K")
+                        .font(Theme.mono(11))
+                        .foregroundStyle(Theme.muted)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1)
+                        .background(Theme.sunk, in: RoundedRectangle(cornerRadius: 4))
+                        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.line))
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: 400)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.line))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Search parts, work and pages (⌘K)")
+
+            Spacer(minLength: 8)
+
+            VStack(alignment: .trailing, spacing: 0) {
+                Text("ODOMETER")
+                    .font(Theme.sans(10.5, .semibold))
+                    .tracking(1.4)
+                    .foregroundStyle(Theme.muted)
+                Text("\(odo.formatted()) mi")
+                    .font(Theme.mono(16))
+                    .foregroundStyle(Theme.ink)
+            }
+            Button("Update") { app.quick = .odometer }
+                .buttonStyle(.plain)
+                .font(Theme.sans(15, .semibold))
+                .foregroundStyle(Theme.accent)
+                .help("Enter a new odometer reading")
+
+            Menu {
+                ForEach(QuickAction.allCases) { q in
+                    Button(q.title, systemImage: q.icon) { app.quick = q }
+                }
+            } label: {
+                Text("+ Add").font(Theme.sans(14, .semibold))
+            }
+            .menuStyle(.button)
+            .buttonStyle(.borderedProminent)
+            .menuIndicator(.hidden)
+            .tint(Theme.accent)
+            .fixedSize()
+            .help("Log work, a fill-up, a snag or the odometer")
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 9)
+        .background(Theme.bg.ignoresSafeArea(edges: .top))
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
+    }
+}
+#endif

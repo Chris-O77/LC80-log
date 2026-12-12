@@ -128,12 +128,16 @@ struct WorkDoneView: View {
         let years = Set(all.map { String(Calendar.current.component(.year, from: $0.date)) }).sorted()
         let vis = all.filter { year == "all" || String(Calendar.current.component(.year, from: $0.date)) == year }
 
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
+            PageHeader(page: .workDone) {
+                Button("Log new work", systemImage: "square.and.pencil") { app.quick = .work }.buttonStyle(.webPrimary)
+            }
+            .padding(.horizontal)
+            .padding(.top)
             if wide {
                 HStack(alignment: .top, spacing: 0) {
                     ScrollView { mapColumn(vis, moves: moves).padding() }
                         .frame(minWidth: 380, idealWidth: 480, maxWidth: 560)
-                    Divider()
                     ScrollView { visitsColumn(vis, years: years).padding() }
                 }
             } else {
@@ -147,11 +151,6 @@ struct WorkDoneView: View {
             }
         }
         .navigationTitle("Work done")
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Log new work", systemImage: "square.and.pencil") { app.quick = .work }
-            }
-        }
         .sheet(item: $editing) { EntryForm(entry: $0) }
         .confirmationDialog("Delete this work entry?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             Button("Delete", role: .destructive) {
@@ -183,23 +182,23 @@ struct WorkDoneView: View {
                      onPhoto: { x, y in movePin(to: x, y, jobs: vis, moves: moves) })
 
             HStack(spacing: 14) {
-                legend(Color(red: 0.31, green: 0.50, blue: 0.66), "2024")
-                legend(Color(red: 0.88, green: 0.48, blue: 0.12), "2025–2026")
-                legend(.green, "Your log")
+                legend(Theme.pinOld, "2024")
+                legend(Theme.pin, "2025–2026")
+                legend(Theme.pinUser, "Your log")
                 Spacer()
                 Toggle(editPins ? "Done moving pins" : "Move pins", isOn: $editPins)
                     .toggleStyle(.button)
                     .controlSize(.small)
             }
-            .font(.caption)
+            .font(.lCaption)
             if editPins {
                 Text(app.hotJob == nil ? "Select a job in the list, then click the photo where that part really sits."
                      : "Click the photo where this part really sits. The pin moves there and stays.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             }
             if photo == "bay" {
                 Text("The engine-bay picture is a reference photo of another HDJ80 with the same 1HD-FT engine.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
             }
         }
     }
@@ -237,7 +236,7 @@ struct WorkDoneView: View {
     private func visitsColumn(_ vis: [WorkJob], years: [String]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Every part the invoices show was renewed, pinned where it sits on LATOYA. Click a pin or a job to find its partner.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.muted)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     Chip(title: "All years", on: year == "all") { year = "all" }
@@ -269,15 +268,15 @@ struct WorkDoneView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(v.date.dayText).font(.headline)
+                    Text(v.date.dayText).font(.lHeadline)
                     Text([v.shop, v.invoice.isEmpty ? nil : "invoice \(v.invoice)", v.note.isEmpty ? nil : v.note]
                         .compactMap { $0 }.joined(separator: " · "))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.lCaption).foregroundStyle(Theme.muted)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     if let m = v.miles { Text(m.milesText).monospacedDigit() }
-                    if let t = v.total { Text(t.euro).font(.caption).monospacedDigit().foregroundStyle(.secondary) }
+                    if let t = v.total { Text(t.euro).font(.lCaption).monospacedDigit().foregroundStyle(Theme.muted) }
                     if let e = v.entry {
                         HStack(spacing: 6) {
                             Button("Edit") { editing = e }
@@ -290,7 +289,7 @@ struct WorkDoneView: View {
             ForEach(v.jobs) { j in jobRow(j) }
         }
         .padding(14)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .cardBackground()
     }
 
     private func jobRow(_ j: WorkJob) -> some View {
@@ -302,14 +301,14 @@ struct WorkDoneView: View {
                 .frame(width: 24, height: 24)
                 .background(Circle().fill(j.pinColor))
             VStack(alignment: .leading, spacing: 4) {
-                Text(j.title).font(.subheadline.weight(.semibold))
+                Text(j.title).font(.lSubheadline.weight(.semibold))
                 ForEach(j.items, id: \.self) { i in
-                    Text("• " + i).font(.caption).foregroundStyle(.secondary)
+                    Text("• " + i).font(.lCaption).foregroundStyle(Theme.muted)
                 }
                 if !j.advice.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
-                        Pill(text: "Hemcar advice", color: .accentColor)
-                        ForEach(j.advice, id: \.self) { Text("• " + $0).font(.caption) }
+                        Pill(text: "Hemcar advice", color: Theme.accent)
+                        ForEach(j.advice, id: \.self) { Text("• " + $0).font(.lCaption) }
                     }
                     .padding(8)
                     .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
@@ -319,9 +318,9 @@ struct WorkDoneView: View {
                         ForEach(j.groups, id: \.self) { code in
                             if let g = Library.shared.group(code) {
                                 Button { app.openGroup = code } label: {
-                                    Text(g.label).font(.caption2.monospaced())
+                                    Text(g.label).font(.lCaption2.monospaced())
                                 }
-                                .buttonStyle(.bordered)
+                                .buttonStyle(.web)
                                 .controlSize(.mini)
                             }
                         }
@@ -349,11 +348,12 @@ struct Chip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.subheadline)
-                .padding(.horizontal, 10)
+                .font(Theme.sans(13, .medium))
+                .padding(.horizontal, 12)
                 .padding(.vertical, 5)
-                .background(on ? Color.accentColor : Color.secondary.opacity(0.12), in: Capsule())
-                .foregroundStyle(on ? Color.white : Color.primary)
+                .background(on ? Theme.ink : Theme.surface, in: Capsule())
+                .overlay(Capsule().strokeBorder(on ? Theme.ink : Theme.line))
+                .foregroundStyle(on ? Theme.surface : Theme.ink)
         }
         .buttonStyle(.plain)
     }

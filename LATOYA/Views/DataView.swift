@@ -24,13 +24,17 @@ struct DataView: View {
     var body: some View {
         Form {
             Section {
+                PageHeader(page: .data)
+            }
+            .listRowBackground(Color.clear)
+            Section {
                 if Sync.iCloudEnabled {
                     Label(iCloudSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud",
                           systemImage: iCloudSignedIn ? "checkmark.icloud" : "xmark.icloud")
                         .foregroundStyle(iCloudSignedIn ? Color.green : Color.orange)
                 } else {
                     Label("Saved on this device only", systemImage: "internaldrive")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 }
             } header: {
                 Text("Sync")

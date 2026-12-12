@@ -14,6 +14,12 @@ struct PlannerView: View {
         let g = Garage(entries: entries, readings: readings, fuel: fuel, overrides: overrides)
         List {
             Section {
+                PageHeader(page: .planner)
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            Section {
                 ForEach(g.plan) { row in
                     PlanRowView(row: row, forecast: g.forecast(row.info))
                         .contentShape(Rectangle())
@@ -47,7 +53,7 @@ private struct PlanRowView: View {
         let i = row.info
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
-                Text(row.item.name).font(.body.weight(.medium))
+                Text(row.item.name).font(.lBody.weight(.medium))
                 Spacer()
                 Pill(text: i.state.label, color: i.state.color)
             }
@@ -57,10 +63,10 @@ private struct PlanRowView: View {
                 Spacer()
                 Text(nextText(i)).multilineTextAlignment(.trailing)
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .font(.lCaption)
+            .foregroundStyle(Theme.muted)
             if !row.item.tip.isEmpty {
-                Label(row.item.tip, systemImage: "lightbulb").font(.caption).foregroundStyle(.secondary)
+                Label(row.item.tip, systemImage: "lightbulb").font(.lCaption).foregroundStyle(Theme.muted)
             }
         }
         .padding(.vertical, 4)

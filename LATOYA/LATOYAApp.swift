@@ -11,6 +11,9 @@ enum Sync {
 @main
 struct LATOYAApp: App {
     @State private var app = AppState()
+
+    init() { Theme.registerFonts() }
+
     let container: ModelContainer = {
         let schema = Schema(Store.models)
         // .automatic syncs through the iCloud container in the entitlements.
@@ -30,11 +33,14 @@ struct LATOYAApp: App {
             RootView()
                 .environment(app)
                 .task { Backup.loadBundledDataIfNeeded(into: container.mainContext) }
+                .tint(Theme.accent)
+                .font(.lBody)
         }
         .modelContainer(container)
         .commands { LATOYACommands(app: app) }
         #if os(macOS)
-        .defaultSize(width: 1180, height: 780)
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1320, height: 860)
         #endif
     }
 }

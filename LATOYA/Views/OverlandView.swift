@@ -23,15 +23,14 @@ struct OverlandView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Noordwijk → Cape Town. What goes in the truck: spare parts for the roadside and the gear to live out of it. Tick items as they're packed.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .overland)
                 Card {
                     HStack {
                         Stat(label: "Packed", value: "\(packed) of \(items.count)")
                         Stat(label: "Spare parts", value: "\(spares.count)")
                         Stat(label: "Gear", value: "\(gear.count)")
                     }
-                    ProgressBar(fraction: items.isEmpty ? 0 : Double(packed) / Double(items.count), color: .green)
+                    ProgressBar(fraction: items.isEmpty ? 0 : Double(packed) / Double(items.count), color: Theme.ok)
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)], spacing: 16) {
@@ -44,9 +43,9 @@ struct OverlandView: View {
                         ForEach(suggestions, id: \.name) { s in
                             HStack(alignment: .top) {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(s.name).font(.subheadline.weight(.medium))
-                                    Text(s.why).font(.caption).foregroundStyle(.secondary)
-                                    if !s.pn.isEmpty { Text(s.pn).font(.caption.monospaced()).foregroundStyle(.secondary) }
+                                    Text(s.name).font(.lSubheadline.weight(.medium))
+                                    Text(s.why).font(.lCaption).foregroundStyle(Theme.muted)
+                                    if !s.pn.isEmpty { Text(s.pn).font(Theme.mono(12)).foregroundStyle(Theme.muted) }
                                 }
                                 Spacer()
                                 Button("Add") { add(s) }.controlSize(.small)
@@ -56,13 +55,13 @@ struct OverlandView: View {
                             for s in suggestions { add(s, quiet: true) }
                             toast = "Added to spare parts"
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.webPrimary)
                     }
                 }
 
                 Card(title: "Fluids to carry", systemImage: "drop") {
                     Text("10 L engine oil, 4 L 75W-90 gear oil, 1 L ATF (power steering), 1 L brake fluid (DOT 4), 5 L premixed coolant. Plus a funnel, rags and a drain tray.")
-                        .font(.callout)
+                        .font(.lCallout)
                 }
             }
             .padding()
@@ -76,7 +75,7 @@ struct OverlandView: View {
             if rows.isEmpty {
                 Text(kind == "spare" ? "No spare parts yet. Add them from the parts catalog, a custom part or the suggestions below."
                                      : "No gear yet. Recovery boards, compressor, jerrycans…")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.lCallout).foregroundStyle(Theme.muted)
             }
             ForEach(rows) { o in OverlandRow(item: o) }
             HStack {
@@ -123,7 +122,7 @@ private struct OverlandRow: View {
                     if !item.partNumber.isEmpty { Text(item.partNumber).monospaced() }
                     if !item.note.isEmpty { Text(item.note) }
                 }
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.lCaption).foregroundStyle(Theme.muted)
             }
             Spacer()
             Stepper("×\(item.qty)", value: $item.qty, in: 1...99).fixedSize()
@@ -160,18 +159,17 @@ struct ChecklistsView: View {
         let st = state
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Quick walk-arounds before a trip or a day off-road. Tick as you go; “Finish” records the date and clears the ticks for next time.")
-                    .foregroundStyle(.secondary)
+                PageHeader(page: .checks)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 16, alignment: .top)], spacing: 16) {
                     ForEach(Library.shared.checks) { c in
                         let ticked = c.items.indices.filter { st.ticks["\(c.key):\($0)"] == true }.count
                         Card(title: c.name, systemImage: "checklist") {
-                            Text(c.why).font(.caption).foregroundStyle(.secondary)
-                            ProgressBar(fraction: Double(ticked) / Double(max(1, c.items.count)), color: .green)
+                            Text(c.why).font(.lCaption).foregroundStyle(Theme.muted)
+                            ProgressBar(fraction: Double(ticked) / Double(max(1, c.items.count)), color: Theme.ok)
                             ForEach(c.items.indices, id: \.self) { i in
                                 let key = "\(c.key):\(i)"
                                 Toggle(isOn: Binding(get: { st.ticks[key] == true }, set: { set(key, $0) })) {
-                                    Text(c.items[i]).font(.callout)
+                                    Text(c.items[i]).font(.lCallout)
                                 }
                                 #if os(macOS)
                                 .toggleStyle(.checkbox)
@@ -179,11 +177,11 @@ struct ChecklistsView: View {
                             }
                             HStack {
                                 if let d = Day.parse(st.done[c.key]) {
-                                    Text("Last done \(d.dayText)").font(.caption).foregroundStyle(.secondary)
+                                    Text("Last done \(d.dayText)").font(.lCaption).foregroundStyle(Theme.muted)
                                 }
                                 Spacer()
                                 Button("Finish") { finish(c) }
-                                    .buttonStyle(.borderedProminent)
+                                    .buttonStyle(.webPrimary)
                                     .disabled(ticked == 0)
                             }
                         }

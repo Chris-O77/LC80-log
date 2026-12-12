@@ -97,10 +97,10 @@ struct SearchView: View {
         let results = hits
         VStack(spacing: 0) {
             HStack {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
                 TextField("Search parts, group codes, work, garages, facts…", text: $query)
                     .textFieldStyle(.plain)
-                    .font(.title3)
+                    .font(.lTitle3)
                     .focused($focused)
                     .onSubmit { if let h = results.first { open(h) } }
                 if !query.isEmpty {
@@ -118,12 +118,12 @@ struct SearchView: View {
                     Button { open(h) } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text(h.kind.uppercased())
-                                .font(.caption2.weight(.bold))
-                                .foregroundStyle(.secondary)
+                                .font(.lCaption2.weight(.bold))
+                                .foregroundStyle(Theme.muted)
                                 .frame(width: 74, alignment: .leading)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(h.title)
-                                if !h.detail.isEmpty { Text(h.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+                                if !h.detail.isEmpty { Text(h.detail).font(.lCaption).foregroundStyle(Theme.muted).lineLimit(1) }
                             }
                             Spacer()
                         }
@@ -135,7 +135,7 @@ struct SearchView: View {
             }
             Divider()
             HStack {
-                Text("Return opens the first result · Esc closes").font(.caption).foregroundStyle(.secondary)
+                Text("Return opens the first result · Esc closes").font(.lCaption).foregroundStyle(Theme.muted)
                 Spacer()
                 Button("Close") { dismiss() }.keyboardShortcut(.cancelAction)
             }

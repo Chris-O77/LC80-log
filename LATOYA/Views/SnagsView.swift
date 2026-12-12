@@ -16,6 +16,14 @@ struct SnagsView: View {
             : Garage(snags: snags).openSnags
         List {
             Section {
+                PageHeader(page: .snags) {
+                    Button("Report a snag", systemImage: "plus") { adding = true }.buttonStyle(.webPrimary)
+                }
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            Section {
                 Picker("Show", selection: $showFixed) {
                     Text("Open (\(snags.filter { !$0.isFixed }.count))").tag(false)
                     Text("Fixed (\(snags.filter(\.isFixed).count))").tag(true)
@@ -54,11 +62,6 @@ struct SnagsView: View {
             }
         }
         .navigationTitle("Snag list")
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button("Report a snag", systemImage: "plus") { adding = true }
-            }
-        }
         .sheet(isPresented: $adding) { SnagForm(snag: nil) }
         .sheet(item: $editing) { SnagForm(snag: $0) }
         .sheet(item: $turningIntoWork) { s in
@@ -80,16 +83,16 @@ private struct SnagRow: View {
                 .frame(width: 4)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(snag.title).font(.body.weight(.medium)).strikethrough(snag.isFixed)
+                    Text(snag.title).font(.lBody.weight(.medium)).strikethrough(snag.isFixed)
                     Spacer()
-                    Pill(text: snag.isFixed ? "Fixed" : sev.label, color: snag.isFixed ? .green : sev.color)
+                    Pill(text: snag.isFixed ? "Fixed" : sev.label, color: snag.isFixed ? Theme.ok : sev.color)
                 }
                 let place = Reference.shared.zoneName(snag.zone)
                 Text([place.isEmpty ? nil : place, "noticed \(snag.date.dayText)", snag.miles?.milesText]
                     .compactMap { $0 }.joined(separator: " · "))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.lCaption).foregroundStyle(Theme.muted)
                 if !snag.note.isEmpty {
-                    Text(snag.note).font(.subheadline).foregroundStyle(.secondary).lineLimit(3)
+                    Text(snag.note).font(.lSubheadline).foregroundStyle(Theme.muted).lineLimit(3)
                 }
             }
         }

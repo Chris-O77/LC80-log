@@ -53,10 +53,10 @@ func numberText(_ d: Double?, digits: Int = 2) -> String {
 extension DueState {
     var color: Color {
         switch self {
-        case .due: .red
-        case .soon: .orange
-        case .unknown: .gray
-        case .ok: .green
+        case .due: Theme.bad
+        case .soon: Theme.warn
+        case .unknown: Theme.muted
+        case .ok: Theme.ok
         }
     }
 }
@@ -73,9 +73,9 @@ enum Severity: String, CaseIterable, Identifiable {
     }
     var color: Color {
         switch self {
-        case .urgent: .red
-        case .soon: .orange
-        case .watch: .gray
+        case .urgent: Theme.bad
+        case .soon: Theme.warn
+        case .watch: Theme.muted
         }
     }
     init(_ raw: String) { self = Severity(rawValue: raw) ?? .watch }
@@ -87,33 +87,71 @@ struct Pill: View {
     let text: String
     let color: Color
     var body: some View {
-        Text(text)
-            .font(.caption.weight(.semibold))
-            .padding(.horizontal, 8)
+        Text(text.uppercased())
+            .font(Theme.sans(11, .bold, relativeTo: .caption))
+            .tracking(0.7)
+            .lineLimit(1)
+            .padding(.horizontal, 7)
             .padding(.vertical, 3)
-            .background(color.opacity(0.15), in: Capsule())
+            .background(Theme.soft(color), in: RoundedRectangle(cornerRadius: 4))
             .foregroundStyle(color)
     }
 }
 
-struct Card<Content: View>: View {
+/// The page's `.card`: white surface, thin border, 12 pt corners, a soft shadow.
+struct Card<Content: View, Trailing: View>: View {
     var title: String? = nil
     var systemImage: String? = nil
+    var subtitle: String? = nil
+    var padding: CGFloat = 18
+    @ViewBuilder var trailing: Trailing
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if let title {
-                Label(title, systemImage: systemImage ?? "circle")
-                    .labelStyle(.titleAndIcon)
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 12) {
+            if title != nil || Trailing.self != EmptyView.self {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        if let title {
+                            Text(title)
+                                .font(Theme.display(21, .semibold, relativeTo: .title3))
+                                .foregroundStyle(Theme.ink)
+                        }
+                        if let subtitle {
+                            Text(subtitle).font(Theme.sans(13)).foregroundStyle(Theme.muted)
+                        }
+                    }
+                    Spacer(minLength: 8)
+                    trailing
+                        .buttonStyle(.webSmall)
+                }
             }
             content
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(padding)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .cardBackground()
+    }
+}
+
+extension Card where Trailing == EmptyView {
+    init(title: String? = nil, systemImage: String? = nil, subtitle: String? = nil, padding: CGFloat = 18,
+         @ViewBuilder content: () -> Content) {
+        self.init(title: title, systemImage: systemImage, subtitle: subtitle, padding: padding,
+                  trailing: { EmptyView() }, content: content)
+    }
+}
+
+extension View {
+    /// White card surface with the page's border and shadow.
+    func cardBackground(radius: CGFloat = 12) -> some View {
+        background(
+            RoundedRectangle(cornerRadius: radius, style: .continuous)
+                .fill(Theme.surface)
+                .shadow(color: .black.opacity(0.05), radius: 1, y: 1)
+                .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
+        )
+        .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Theme.line, lineWidth: 1))
     }
 }
 
@@ -121,11 +159,23 @@ struct Stat: View {
     let label: String
     let value: String
     var detail: String = ""
+    var valueColor: Color = Theme.ink
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption).foregroundStyle(.secondary).textCase(.uppercase)
-            Text(value).font(.title2.weight(.semibold)).monospacedDigit()
-            if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary) }
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label.uppercased())
+                .font(Theme.sans(11.5, .semibold, relativeTo: .caption))
+                .tracking(0.9)
+                .foregroundStyle(Theme.muted)
+            Text(value)
+                .font(Theme.display(31, .bold, relativeTo: .title))
+                .monospacedDigit()
+                .foregroundStyle(valueColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            if !detail.isEmpty {
+                Text(detail).font(Theme.sans(13)).foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -137,7 +187,7 @@ struct ProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(.quaternary)
+                Capsule().fill(Theme.sunk)
                 Capsule().fill(color).frame(width: geo.size.width * min(max(fraction, 0), 1))
             }
         }
@@ -191,7 +241,7 @@ struct ToastModifier: ViewModifier {
             .overlay(alignment: .bottom) {
                 if let m = message {
                     Text(m)
-                        .font(.subheadline.weight(.medium))
+                        .font(.lSubheadline.weight(.medium))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
                         .background(.regularMaterial, in: Capsule())
