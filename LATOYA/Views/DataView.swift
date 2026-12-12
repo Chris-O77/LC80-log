@@ -31,7 +31,13 @@ struct DataView: View {
                 if Sync.iCloudEnabled {
                     Label(iCloudSignedIn ? "Signed in to iCloud" : "Not signed in to iCloud",
                           systemImage: iCloudSignedIn ? "checkmark.icloud" : "xmark.icloud")
-                        .foregroundStyle(iCloudSignedIn ? Color.green : Color.orange)
+                        .foregroundStyle(iCloudSignedIn ? Theme.ok : Theme.warn)
+                    Label(Sync.isCloud ? "Syncing through iCloud" : "Not syncing: saved on this device only",
+                          systemImage: Sync.isCloud ? "arrow.triangle.2.circlepath.icloud" : "exclamationmark.icloud")
+                        .foregroundStyle(Sync.isCloud ? Theme.ok : Theme.bad)
+                    if let err = Sync.cloudError {
+                        Text(err).font(Theme.mono(11)).foregroundStyle(Theme.muted).textSelection(.enabled)
+                    }
                 } else {
                     Label("Saved on this device only", systemImage: "internaldrive")
                         .foregroundStyle(Theme.muted)

@@ -372,8 +372,8 @@ private struct Sidebar: View {
             Rectangle().fill(Theme.sideLine).frame(height: 1).padding(.horizontal, 14)
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 7) {
-                    Circle().fill(Sync.iCloudEnabled ? Theme.ok : Theme.plate).frame(width: 7, height: 7)
-                    Text(Sync.iCloudEnabled ? "Synced with iCloud" : "Saved on this Mac only")
+                    Circle().fill(Sync.isCloud ? Theme.ok : Theme.plate).frame(width: 7, height: 7)
+                    Text(Sync.isCloud ? "Synced with iCloud" : "Not syncing: this Mac only")
                         .font(Theme.sans(12))
                         .foregroundStyle(Theme.sideMuted)
                 }

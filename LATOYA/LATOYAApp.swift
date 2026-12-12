@@ -6,6 +6,10 @@ import SwiftData
 /// LATOYA/LATOYA.entitlements and LATOYA/LATOYA-macOS.entitlements (see README).
 enum Sync {
     static let iCloudEnabled = true
+    /// True when the store really opened with iCloud (not the local fallback).
+    static var isCloud = false
+    /// Why iCloud could not be used, if it fell back to local storage.
+    static var cloudError: String?
 }
 
 @main
@@ -19,7 +23,14 @@ struct LATOYAApp: App {
         // .automatic syncs through the iCloud container in the entitlements.
         // Without an iCloud account it simply stores on this device.
         let cloud = ModelConfiguration(schema: schema, cloudKitDatabase: Sync.iCloudEnabled ? .automatic : .none)
-        if let c = try? ModelContainer(for: schema, configurations: [cloud]) { return c }
+        do {
+            let c = try ModelContainer(for: schema, configurations: [cloud])
+            Sync.isCloud = Sync.iCloudEnabled
+            return c
+        } catch {
+            Sync.cloudError = String(describing: error)
+            print("iCloud store failed, using local storage: \(error)")
+        }
         let local = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         do {
             return try ModelContainer(for: schema, configurations: [local])
